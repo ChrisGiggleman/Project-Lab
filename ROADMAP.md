@@ -1,12 +1,12 @@
 # Project-Lab Roadmap
 
-Last updated: **2026-11-17**
+Last updated: **2026-12-01**
 
 Status vocabulary: **Verified** (command/output observed), **Completed—reported** (user reports success, not yet independently verified), **In progress**, **Planned**.
 
 ## Integrated learning priorities
 
-**Next session:** Inspect IAM-CL01 local privileges, validate separate employee domain sign-ins and Kerberos, repeat departmental access tests by DNS name, and review outstanding SYSVOL/NETLOGON checks before GPO and read-only PowerShell reporting. Workstation deployment and OU placement are verified; prior 4/4 SMB scenarios remain verified.
+**Next session:** Group Policy Phase 1: read-only baseline on IAM-DC01 and IAM-CL01, then scope a safe test GPO to the Workstations OU. Alex integrated SMB/Kerberos verified; Jordan interactive domain sign-in/TGT verified and final Finance allow / IT deny tests user-reported passed. Retain remaining SYSVOL/NETLOGON verification.
 
 - **Primary track:** workforce IAM and enterprise administration; [IAM engineering plan](docs/iam/engineering-learning-plan.md).
 - **Cross-cutting skill:** [scripting and automation curriculum](docs/automation/learning-plan.md) — PowerShell first, then Python, Bash, SQL/SPL/KQL; use guided practice followed by independent exercises and testing.
@@ -58,7 +58,7 @@ These are integrated learning tracks, not simultaneous deployments. Continue SC-
 - [x] Verify authorized access and cross-department denial with non-privileged test users (4/4 scenarios; 22/22 checklist observations, 2026-11-14)
 - [x] Document results with sanitized PowerShell evidence transcription in [Lab 05](docs/iam/05-file-server-rbac-plan.md); raw screenshots not published
 - [x] Clean up test SMB connection (net use and Get-SmbConnection empty, 2026-11-14)
-- [ ] Validate separate standard-user domain workstation sessions and Kerberos
+- [x] Separate standard-user domain sign-ins and Kerberos TGT: Alex and Jordan verified by screenshots; Alex CIFS ticket and IT-allow/Finance-deny verified; Jordan Finance-allow/IT-deny completed—reported (2026-12-01). [Lab 06](docs/iam/06-workstation-deployment.md)
 
 ## Phase 3 — IAM operations
 
@@ -66,7 +66,7 @@ These are integrated learning tracks, not simultaneous deployments. Continue SC-
 - [x] Verify workstation Secure Boot, TPM, static IP/DNS and Workstations OU placement; see [Lab 06](docs/iam/06-workstation-deployment.md)
 - [ ] Demonstrate joiner/mover/leaver lifecycle tasks
 - [ ] Build PowerShell scripts for repeatable, auditable provisioning
-- [ ] Configure GPOs for sample workstation controls
+- [ ] Configure GPOs for sample workstation controls — begin read-only inheritance/link baseline and scoped pilot before modifying policies
 - [ ] Practice least privilege, privileged account separation, and access reviews
 - [ ] Add event log review for authentication and account changes
 
