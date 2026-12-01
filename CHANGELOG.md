@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-01 — Integrated Kerberos access and klist reference
+- Alex interactive domain sign-in, security token, AES-256 TGT, IAM-FS01 CIFS ticket and authorized IT/denied Finance operations verified by screenshots. 
+- Jordan interactive sign-in, Finance-only group token and AES-256 TGT verified by screenshot; user reports all final Finance-allow/IT-deny checks passed (no detailed final screenshot supplied).
+- Documented unresolved standard-user Get-SmbConnection Error 5 and earlier x86 klist command lookup failure; no permissions were weakened.
+- Published [klist command and troubleshooting cheat sheet](docs/resources/kerberos-klist-cheatsheet.md). Next stage: read-only Group Policy baseline and scoped workstation GPO pilot.
+
 ## 2026-11-17 — Windows workstation deployment and OU placement verified
 - Installed Windows 11 Enterprise Evaluation on IAM-CL01; 2 logical processors, 4 GB RAM, TPM ready, Secure Boot remediated and verified.
 - Static IP 192.168.191.20/24 and AD DNS 192.168.191.10 verified; pre-join DNS and TCP tests passed. Server availability explained earlier connectivity failures.
