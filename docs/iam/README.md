@@ -1,6 +1,6 @@
 # Windows Active Directory & IAM Lab
 
-**Status: Active development** — domain controller, employee provisioning and departmental SMB authorization verified; workstation deployment and OU placement verified; employee sign-ins and Kerberos pending.
+**Status: Active development** — domain controller, employee provisioning and departmental SMB authorization verified; workstation deployment and OU placement verified; employee domain sign-ins and TGTs verified, Alex integrated CIFS verified, Jordan share tests user-reported passed; GPO pending.
 
 ## Lab objectives
 
@@ -21,7 +21,8 @@ Build practical IAM administration experience with Windows Server 2025, Active D
 - `IAM-FS01` is installed, joined to the domain and placed in the Servers OU; secure channel verified.
 - Departmental AGDLP nesting, SMB and NTFS ACLs verified. Four authorization scenarios passed (22/22 observations) on 2026-11-14; see [Lab 05](05-file-server-rbac-plan.md).
 - SMB test session cleanup verified; IAM-CL01 deployed and domain trust/Workstations OU verified (2026-11-17).
-- Pending: separate standard-user domain workstation sessions, Kerberos validation and remaining baseline checks.
+- Alex's domain session and CIFS Kerberos IT access verified; Jordan domain session and TGT verified, final cross-department tests user-reported passed. See [Lab 06](06-workstation-deployment.md) and the [klist reference](../resources/kerberos-klist-cheatsheet.md).
+- Pending: Group Policy pilot and remaining SYSVOL/NETLOGON baseline checks.
 
 ## Contents
 
@@ -38,3 +39,5 @@ Build practical IAM administration experience with Windows Server 2025, Active D
 10. [Active Directory basics — diagram and quick reference](../resources/active-directory-basics.md)
 
 See [verification scripts](../../scripts/iam/README.md) for reusable read-only checks.
+
+11. [Kerberos klist.exe quick reference](../resources/kerberos-klist-cheatsheet.md)
