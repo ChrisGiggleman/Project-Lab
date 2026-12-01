@@ -20,6 +20,7 @@
 | Member file server VM (`IAM-FS01`) | **Domain joined; secure channel, DC discovery and AD OU placement verified** | [RBAC test plan](docs/iam/05-file-server-rbac-plan.md) |
 | SMB/NTFS authorization testing | **Verified — 4/4 scenarios passed** | [RBAC test results](docs/iam/05-file-server-rbac-plan.md) |
 | Windows 11 workstation (`IAM-CL01`) | **Domain joined; trust and Workstations OU verified** | [Lab 06](docs/iam/06-workstation-deployment.md) |
+| Integrated domain employee authentication | **Alex: verified; Jordan sign-in/TGT verified; final resource tests user-reported passed** | [Lab 06](docs/iam/06-workstation-deployment.md) |
 | Entra ID integration, MFA/SSO, access reviews | **Planned** | [Roadmap](ROADMAP.md) |
 
 **Technical stack:** Windows Server 2025 · Active Directory Domain Services · DNS · PowerShell · VMware Workstation · Windows Defender Firewall · SMB/NTFS · Microsoft Entra ID (planned)
@@ -64,7 +65,7 @@ The individual repositories contain the detailed implementation notes and files 
 
 The [Security Portfolio Backlog](SECURITY-PORTFOLIO-BACKLOG.md) tracks **13 candidate labs** across detection and response, threat intelligence and investigation, security engineering, and AI security. These are proposals—not claims of completed implementations. The Active Directory idea extends the current IAM lab rather than duplicating it.
 
-All future lab write-ups use the same **problem → architecture → test plan → evidence and findings → limitations** standard. The existing Windows IAM lab remains the active build; departmental SMB authorization is verified, with workstation deployment verified and employee sign-in/Kerberos validation pending.
+All future lab write-ups use the same **problem → architecture → test plan → evidence and findings → limitations** standard. The existing Windows IAM lab remains the active build; departmental SMB authorization is verified, with workstation deployment verified and Alex's integrated Kerberos verified, Jordan's sign-in/TGT verified and final share results reported passed; workstation GPO pending.
 
 ## Integrated career learning plans
 
@@ -89,6 +90,7 @@ Start with the [master roadmap](ROADMAP.md). The new plans are proposed learning
 - [Cloud learning games & security lab resource library](docs/resources/cloud-learning-games.md)
 - [20 cybersecurity reference websites](docs/resources/cybersecurity-websites-20.md) — vulnerability intelligence, MITRE, NIST, OWASP, network analysis and threat research
 - [Active Directory basics — visual quick reference](docs/resources/active-directory-basics.md) — domains, OUs, users, groups, GPOs and permissions
+- [Kerberos klist.exe — commands and troubleshooting](docs/resources/kerberos-klist-cheatsheet.md)
 - [Windows troubleshooting command reference — 200 commands](docs/resources/windows-troubleshooting-200-commands.md)
 - [Docker & DevOps project index](docs/devops/README.md)
 - [DevOps learning plan](docs/devops/learning-plan.md)
