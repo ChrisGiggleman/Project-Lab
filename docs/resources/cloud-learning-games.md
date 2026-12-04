@@ -26,6 +26,8 @@
 
 ## Additional learning collections
 
+- [10 OT/ICS protocols](ot-ics-protocols-10.md) — Modbus, S7comm, DNP3, EtherNet/IP, BACnet, OPC UA, PROFINET, IEC 60870-5-104, IEC 61850 and HART.
+- [OT/ICS cybersecurity reading list](ot-ics-reading-list.md) — nine published books and one unconfirmed upcoming-title reference.
 - [20 SOC tools — beginner-to-advanced reference](soc-tools-20.md) — Wazuh, Splunk, Sysmon, Sigma, MISP, TheHive, Cortex, Shuffle and more
 - [OT/ICS cyber defender learning roadmap](ot-ics-cyber-defender-roadmap.md) — PLCs, SCADA, protocols, safety, zones and conduits, ISA/IEC 62443
 - [Active Directory basics — visual quick reference](active-directory-basics.md) — five-minute diagram, GPOs, OUs, group-based access and IAM lab examples.
