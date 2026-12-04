@@ -41,3 +41,8 @@ Practice failed authentication, account lockouts, membership changes, privileged
 | Advanced | [REMnux](https://remnux.org/), [FLARE-VM](https://github.com/mandiant/flare-vm) |
 
 Verify current terms, licenses, resource requirements and costs before installation. These are reference bookmarks, not validated deployments.
+
+## Expanded SOC and OT/ICS reference directories
+
+- [20 SOC tools from beginner to advanced](../resources/soc-tools-20.md) — includes tools already cited above plus Cortex, OpenCTI, Elastic Security, Graylog, Hayabusa, osquery and Shuffle.
+- [OT/ICS cyber defender study roadmap](../resources/ot-ics-cyber-defender-roadmap.md) — optional industrial security learning track emphasizing passive monitoring, safety, resilience and ISA/IEC 62443.
