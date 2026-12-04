@@ -91,7 +91,9 @@ Start with the [master roadmap](ROADMAP.md). The new plans are proposed learning
 - [20 cybersecurity reference websites](docs/resources/cybersecurity-websites-20.md) — vulnerability intelligence, MITRE, NIST, OWASP, network analysis and threat research
 - [Active Directory basics — visual quick reference](docs/resources/active-directory-basics.md)
 - [20 SOC tools — beginner-to-advanced reference](docs/resources/soc-tools-20.md) — official references, detection tooling and lab sequencing
-- [OT/ICS cyber defender learning roadmap](docs/resources/ot-ics-cyber-defender-roadmap.md) — industrial protocols, safety, security and resilience — domains, OUs, users, groups, GPOs and permissions
+- [OT/ICS cyber defender learning roadmap](docs/resources/ot-ics-cyber-defender-roadmap.md) — industrial protocols, safety, security and resilience
+- [10 OT/ICS protocols — technical quick reference](docs/resources/ot-ics-protocols-10.md) — ports, functions, protocol security differences
+- [OT/ICS cybersecurity reading list](docs/resources/ot-ics-reading-list.md) — books, authors, verified reference pages and recommended study order
 - [Kerberos klist.exe — commands and troubleshooting](docs/resources/kerberos-klist-cheatsheet.md)
 - [Windows troubleshooting command reference — 200 commands](docs/resources/windows-troubleshooting-200-commands.md)
 - [Docker & DevOps project index](docs/devops/README.md)
