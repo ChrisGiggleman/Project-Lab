@@ -6,6 +6,11 @@
 
 [Project-Lab resource hub](cloud-learning-games.md) · [20 SOC tools](soc-tools-20.md) · [Blue Team / SOC plan](../security/blue-team-learning-plan.md) · [IAM / AD lab](../iam/README.md)
 
+## Related OT/ICS reference pages
+
+- [10 OT/ICS protocols every defender should know](ot-ics-protocols-10.md) — common identifiers/ports, protocol purposes, secure variants and safe defensive study.
+- [OT/ICS cybersecurity reading list](ot-ics-reading-list.md) — nine named published books from the infographic, plus the separate upcoming-book placeholder.
+
 ## Four-stage progression
 
 ### Stage 1 — IT and networking foundation
