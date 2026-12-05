@@ -78,3 +78,7 @@ A categorized resource library for SOC, IAM, GRC, incident response, vulnerabili
 - Linked services may have changing feature sets, access requirements and usage terms. These are references, not completed lab evidence.
 
 **Infographic attribution:** Excellog.Biz. **Collected:** November 20, 2026.
+
+## Related OSINT resource collection
+
+- [20 OSINT username investigation tools](osint-username-investigation-20.md) — user-shared HexSec reference, including Sherlock, Maigret and public platform searches. Use for authorized and privacy-respecting research.
