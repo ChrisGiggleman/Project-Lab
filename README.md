@@ -89,6 +89,7 @@ Start with the [master roadmap](ROADMAP.md). The new plans are proposed learning
 - [RBAC / file-server plan](docs/iam/05-file-server-rbac-plan.md)
 - [Cloud learning games & security lab resource library](docs/resources/cloud-learning-games.md)
 - [20 cybersecurity reference websites](docs/resources/cybersecurity-websites-20.md) — vulnerability intelligence, MITRE, NIST, OWASP, network analysis and threat research
+- [20 OSINT username investigation tools](docs/resources/osint-username-investigation-20.md) — account footprint self-audit, public platform search and safe research
 - [Active Directory basics — visual quick reference](docs/resources/active-directory-basics.md)
 - [20 SOC tools — beginner-to-advanced reference](docs/resources/soc-tools-20.md) — official references, detection tooling and lab sequencing
 - [OT/ICS cyber defender learning roadmap](docs/resources/ot-ics-cyber-defender-roadmap.md) — industrial protocols, safety, security and resilience
