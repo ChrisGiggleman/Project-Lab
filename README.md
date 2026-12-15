@@ -88,6 +88,7 @@ Start with the [master roadmap](ROADMAP.md). The new plans are proposed learning
 - [Workstation deployment](docs/iam/06-workstation-deployment.md)
 - [RBAC / file-server plan](docs/iam/05-file-server-rbac-plan.md)
 - [Cloud learning games & security lab resource library](docs/resources/cloud-learning-games.md)
+- [LinkedIn career direction — pending source review](docs/resources/career-direction-linkedin-e2dhzvBV.md) — saved lead and research checklist
 - [20 cybersecurity reference websites](docs/resources/cybersecurity-websites-20.md) — vulnerability intelligence, MITRE, NIST, OWASP, network analysis and threat research
 - [20 OSINT username investigation tools](docs/resources/osint-username-investigation-20.md) — account footprint self-audit, public platform search and safe research
 - [Active Directory basics — visual quick reference](docs/resources/active-directory-basics.md)
