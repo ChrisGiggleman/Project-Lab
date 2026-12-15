@@ -26,6 +26,7 @@
 
 ## Additional learning collections
 
+- [LinkedIn career-direction lead — pending source review](career-direction-linkedin-e2dhzvBV.md) — original short link saved; evaluate role requirements and fit after the post is accessible.
 - [20 OSINT username investigation tools](osint-username-investigation-20.md) — Sherlock, Maigret, username checkers and public platform searches, with outdated-service warnings.
 - [10 OT/ICS protocols](ot-ics-protocols-10.md) — Modbus, S7comm, DNP3, EtherNet/IP, BACnet, OPC UA, PROFINET, IEC 60870-5-104, IEC 61850 and HART.
 - [OT/ICS cybersecurity reading list](ot-ics-reading-list.md) — nine published books and one unconfirmed upcoming-title reference.
