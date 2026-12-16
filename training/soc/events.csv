@@ -1,0 +1,17 @@
+Utc,Host,Source,Event,Actor,Detail
+2026-12-16T08:00:00Z,LAB-DC,Security,4624,E101,interactive
+2026-12-16T08:04:20Z,LAB-FS,Security,4625,E102,network
+2026-12-16T08:04:31Z,LAB-FS,Security,4625,E102,network
+2026-12-16T08:04:40Z,LAB-FS,Security,4625,E102,network
+2026-12-16T08:05:12Z,LAB-FS,Security,4624,E102,network
+2026-12-16T08:07:00Z,LAB-DC,Security,4728,E105,E103 joined Finance-Read
+2026-12-16T08:08:00Z,LAB-DC,Security,4728,E101,E106 joined Support-Read
+2026-12-16T08:12:10Z,LAB-LINUX,auth,sudo,ops-a,service status
+2026-12-16T08:15:10Z,LAB-FS,Application,100,WLMS,license warning
+2026-12-16T08:20:00Z,LAB-LINUX,web,http,monitor,200
+2026-12-16T08:21:00Z,LAB-LINUX,web,http,monitor,503
+2026-12-16T08:22:00Z,LAB-LINUX,web,http,monitor,503
+2026-12-16T08:23:00Z,LAB-LINUX,web,http,monitor,200
+2026-12-16T09:15:10Z,LAB-FS,Application,101,WLMS,license expiration
+2026-12-16T09:15:11Z,LAB-FS,System,1074,wlms.exe,shutdown requested
+2026-12-16T09:15:13Z,LAB-FS,System,6006,EventLog,service stopped

@@ -1,0 +1,90 @@
+{
+  "name": "pltraining",
+  "services": {
+    "linux": {
+      "image": "alpine:3.22",
+      "mem_limit": "96m",
+      "cpus": 0.25,
+      "command": [
+        "tail",
+        "-f",
+        "/dev/null"
+      ],
+      "volumes": [
+        "practice:/work"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "test",
+          "-d",
+          "/work"
+        ],
+        "interval": "30s",
+        "timeout": "5s",
+        "retries": 3
+      }
+    },
+    "web": {
+      "image": "nginx:stable-alpine",
+      "mem_limit": "128m",
+      "cpus": 0.25,
+      "ports": [
+        "127.0.0.1:18080:80"
+      ],
+      "volumes": [
+        "./site:/usr/share/nginx/html:ro"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "wget -qO- http://127.0.0.1/ | grep -q Project-Lab"
+        ],
+        "interval": "20s",
+        "timeout": "5s",
+        "retries": 3
+      }
+    },
+    "proxy": {
+      "image": "jc21/nginx-proxy-manager:2.17.1",
+      "profiles": [
+        "tools"
+      ],
+      "mem_limit": "512m",
+      "cpus": 0.5,
+      "ports": [
+        "127.0.0.1:18081:81",
+        "127.0.0.1:18082:80"
+      ],
+      "volumes": [
+        "proxydata:/data",
+        "certs:/etc/letsencrypt"
+      ]
+    },
+    "monitor": {
+      "image": "louislam/uptime-kuma:2",
+      "profiles": [
+        "tools"
+      ],
+      "mem_limit": "384m",
+      "cpus": 0.5,
+      "ports": [
+        "127.0.0.1:13001:3001"
+      ],
+      "volumes": [
+        "monitor:/app/data"
+      ]
+    }
+  },
+  "volumes": {
+    "practice": {},
+    "proxydata": {},
+    "certs": {},
+    "monitor": {}
+  },
+  "networks": {
+    "default": {
+      "driver": "bridge"
+    }
+  }
+}

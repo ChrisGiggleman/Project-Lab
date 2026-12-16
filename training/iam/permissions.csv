@@ -1,0 +1,6 @@
+Resource,Group,Share,NTFS
+Budgets,Finance-Read,Read,Read
+Budgets,Finance-Edit,Change,Modify
+Personnel,HR-Read,Read,Read
+Cases,Support-Read,Read,Read
+Cases,Finance-Edit,Read,Modify

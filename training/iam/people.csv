@@ -1,0 +1,6 @@
+Id,Name,Team,Status,LastActive,Groups
+E101,Ari Reed,Finance,Active,2026-12-10,Finance-Read
+E102,Kim Ray,Support,Active,2026-07-12,Support-Read
+E103,Ellis Bay,HR,Active,2026-12-14,HR-Read;Finance-Read
+E104,Jo Moss,Support,Disabled,2026-09-14,
+E105,Drew Lake,Finance,Active,2026-12-11,Finance-Read;Finance-Edit

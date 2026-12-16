@@ -1,0 +1,16 @@
+{
+  "deployment": "single-node",
+  "placement": "dedicated Linux VM on an isolated lab network",
+  "minCores": 4,
+  "minMemoryGiB": 8,
+  "minDiskGiB": 50,
+  "source": "https://github.com/wazuh/wazuh-docker",
+  "release": "v5.0.0",
+  "manager": "soc.training.test",
+  "agentTcp": 1514,
+  "dashboardBind": "127.0.0.1",
+  "enrollment": "manual",
+  "retentionDays": 7,
+  "activeResponse": false,
+  "initialAgents": 1
+}

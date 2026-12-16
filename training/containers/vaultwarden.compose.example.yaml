@@ -1,0 +1,27 @@
+{
+  "name": "plvaultprep",
+  "services": {
+    "vaultwarden": {
+      "image": "vaultwarden/server:${VAULT_TAG:?select a reviewed release}",
+      "profiles": [
+        "vault"
+      ],
+      "ports": [
+        "127.0.0.1:18480:80"
+      ],
+      "environment": {
+        "DOMAIN": "${VAULT_ORIGIN:?provide approved HTTPS origin}",
+        "SIGNUPS_ALLOWED": "false",
+        "INVITATIONS_ALLOWED": "false"
+      },
+      "volumes": [
+        "vault:/data"
+      ],
+      "mem_limit": "256m",
+      "cpus": 0.5
+    }
+  },
+  "volumes": {
+    "vault": {}
+  }
+}

@@ -1,5 +1,7 @@
 # Docker, Linux & DevOps Labs
 
+The [local container practice kit](../../training/containers/README.md) uses a separate Compose project. Its deployment still needs live validation.
+
 This section indexes existing hands-on projects and future exercises. Detailed build notes are stored in dedicated repositories.
 
 ## Completed / documented

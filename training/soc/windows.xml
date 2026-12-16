@@ -1,0 +1,17 @@
+<ossec_config>
+  <localfile>
+    <location>Security</location>
+    <log_format>eventchannel</log_format>
+    <query>Event/System[EventID=4624 or EventID=4625 or EventID=4720 or EventID=4728 or EventID=4729 or EventID=4725 or EventID=4732 or EventID=4733]</query>
+  </localfile>
+  <localfile>
+    <location>System</location>
+    <log_format>eventchannel</log_format>
+    <query>Event/System[EventID=41 or EventID=1074 or EventID=6006 or EventID=6008]</query>
+  </localfile>
+  <localfile>
+    <location>Application</location>
+    <log_format>eventchannel</log_format>
+    <query>Event/System[Provider[@Name='WLMS'] and (EventID=100 or EventID=101)]</query>
+  </localfile>
+</ossec_config>

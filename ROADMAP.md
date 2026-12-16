@@ -1,6 +1,12 @@
 # Project-Lab Roadmap
 
-Last updated: **2026-12-01**
+Last updated: **2026-12-16**
+
+## Practical training
+
+- Verified locally in PowerShell 7.7 on December 16 via [offline tests](training/Test-Training.ps1) — synthetic identity lifecycle and event analysis.
+- In progress — [container practice](training/containers/README.md), pending live Docker validation.
+- Planned — [Wazuh pilot](training/soc/README.md) and Vaultwarden.
 
 Status vocabulary: **Verified** (command/output observed), **Completed—reported** (user reports success, not yet independently verified), **In progress**, **Planned**.
 

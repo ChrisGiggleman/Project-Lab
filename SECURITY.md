@@ -1,5 +1,7 @@
 # Security & Data Handling
 
+Use only the synthetic fixtures under training. Keep runtime inventory, private keys, backups, enrollment material, vault data and actual event exports outside Git. Training scripts must never target production identities or shared service volumes. Treat restored data as private. Keep training management ports local and automated response disabled.
+
 This is a **training-lab repository**. It must not contain production secrets or data.
 
 ## Never publish

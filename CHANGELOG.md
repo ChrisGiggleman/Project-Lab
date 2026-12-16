@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — Practical training release candidate
+
+- Added synthetic IAM and event analysis labs, a local Compose kit, an instructor guide and 22 practice tickets.
+- Prepared monitoring templates and a separate vault example. No live Docker or Wazuh deployment is claimed.
+- Added offline validation for the training fixtures and simulated Docker commands.
+
 ## 2026-12-01 — Integrated Kerberos access and klist reference
 - Alex interactive domain sign-in, security token, AES-256 TGT, IAM-FS01 CIFS ticket and authorized IT/denied Finance operations verified by screenshots. 
 - Jordan interactive sign-in, Finance-only group token and AES-256 TGT verified by screenshot; user reports all final Finance-allow/IT-deny checks passed (no detailed final screenshot supplied).

@@ -1,5 +1,7 @@
 # Project-Lab | Cybersecurity, IAM & DevOps Portfolio
 
+[Start the offline training labs](training/README.md) · [Practice tickets](training/tickets.md) · [Validation script](training/Test-Training.ps1)
+
 **Hands-on infrastructure and security labs documenting real configurations, testing, troubleshooting, and lessons learned.**
 
 [![Portfolio](https://img.shields.io/badge/Focus-IAM%20%7C%20Cybersecurity%20%7C%20DevOps-2563eb)](#project-portfolio) [![Status](https://img.shields.io/badge/Status-Active%20development-15803d)](ROADMAP.md)
