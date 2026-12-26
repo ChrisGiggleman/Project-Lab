@@ -8,17 +8,14 @@ This checkpoint preserves the Linux infrastructure track alongside the existing 
 - Timeshift's first RSYNC system snapshot created; restore test pending.
 - KVM management connection and dedicated VM pool verified; guest boot and missing-mount guard pending.
 - Docker, containerd, Compose, dedicated roots and normal reboot behavior verified; simulated missing storage test pending.
-- Uptime Kuma healthy, six permanent monitors configured, Discord test/DOWN alert verified.
-- Temporary Nginx outage exercise: monitor returned green per operator report. Final post-recovery HTTP output, UP alert and cleanup remain open.
+- Uptime Kuma healthy, six permanent monitors configured, Discord test/DOWN/UP alerts verified.
+- Temporary Nginx outage exercise accepted: two minutes of monitored downtime, 4 ms recovery response, HTTP 200 after recovery, temporary container removed. Monitor cleanup completed—reported.
 
-## Resume at Step 27C.5
+## Resume at Step 28 — Application data backups
 
-1. Confirm post-recovery HTTP 200 from the Uptime Kuma container and confirm a Discord UP notification for the temporary monitor.
-2. Remove the temporary monitor before stopping/removing the named test container. Verify the six permanent monitors, group status, and Uptime Kuma health.
-3. Record the final exercise acceptance evidence and update the changelog.
-4. Establish application-consistent backup and restore testing for Uptime Kuma data.
-5. Design secure access from the main workstation (do not expose management interfaces publicly); consider DHCP reservation and independent monitoring.
-6. Verify KVM guest creation, boot and storage access before adding workload VMs. Evaluate Nginx Proxy Manager, Wazuh and IAM services in separate scoped milestones; none are deployed on this Linux host yet.
+1. Establish application-consistent backup and restore testing for Uptime Kuma data; verify dedicated backup mount and permissions first.
+2. Design secure access from the main workstation (do not expose management interfaces publicly); consider DHCP reservation and independent monitoring.
+3. Verify KVM guest creation, boot and storage access before adding workload VMs. Evaluate Nginx Proxy Manager, Wazuh and IAM services in separate scoped milestones; none are deployed on this Linux host yet.
 
 ## Publication practice
 

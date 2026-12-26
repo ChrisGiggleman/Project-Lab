@@ -17,6 +17,6 @@ The webhook sends messages over outbound HTTPS. No additional inbound firewall p
 | Test message delivered to channel | Verified by screenshot |
 | Six individual monitors assigned | Completed—reported |
 | Controlled DOWN alert | Verified by screenshot |
-| Controlled UP alert | Pending evidence |
+| Controlled UP alert | Verified by screenshot (07:33:52 EST; two minutes of monitored downtime) |
 
 The notification provider is a separate external dependency. If the host loses outbound internet connectivity entirely, it cannot deliver a Discord alert until connectivity is restored; an independently hosted monitor is a future improvement. Delivery to a channel does not by itself guarantee a device push notification; Discord client preferences also matter.

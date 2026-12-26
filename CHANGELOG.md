@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26 — Controlled outage and recovery exercise accepted
+- Verified the Discord recovery alert at 07:33:52 EST following the DOWN alert at 07:31:52 EST. Uptime Kuma reported two minutes of monitored downtime and a 4 ms recovery response time; actual failure injection time was not recorded.
+- Confirmed post-recovery HTTP 200, removed the temporary Nginx container, and verified only the healthy Uptime Kuma container remained with Docker and containerd active. Temporary monitor cleanup reported complete.
+- Updated the incident evidence, notification validation, portfolio index and roadmap. Next: application-consistent backups and restore testing.
+
 ## 2026-12-26 — Native Linux infrastructure and monitoring checkpoint
 - Built Linux Mint 22.3 XFCE on a dedicated desktop; verified five-drive layout, persistent mounts, swap, graphics and cleared a failed live-media checksum service.
 - Created first Timeshift RSYNC snapshot on the separate backup filesystem; OS restore not tested.

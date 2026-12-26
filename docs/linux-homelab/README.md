@@ -1,7 +1,7 @@
 # Linux infrastructure and service monitoring lab
 
 **Build period:** December 22–26, 2026  
-**Status:** Operational foundation; incident recovery observed, final alert verification and cleanup pending.
+**Status:** Operational foundation and controlled incident exercise complete.
 
 ## Objective
 
@@ -39,8 +39,8 @@ Docker bridge network
 | KVM/QEMU | Management foundation verified | Hardware support, system connection without sudo, active storage pool and GUI; guest boot pending |
 | Docker/Compose | Verified | Image pull, container exit 0, Compose lifecycle, dedicated storage and service startup |
 | Monitoring | Verified | Six monitors healthy after correcting monitor type |
-| Notification delivery | Verified | Discord test and DOWN notification observed |
-| Recovery | Completed—reported | Test monitor returned to green; final UP notification and cleanup pending |
+| Notification delivery | Verified | Discord test, DOWN and UP notifications observed |
+| Recovery | Verified | Monitor Up, HTTP 200, two minutes of monitored downtime, temporary container removed; monitor removal reported |
 
 ## Build records
 

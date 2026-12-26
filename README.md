@@ -59,7 +59,7 @@ I repurposed a dedicated Linux Mint desktop for virtualization, Docker and servi
 | KVM/QEMU | Management and storage verified; guest boot pending |
 | Docker Engine and Compose | Verified, including reboot behavior |
 | Uptime Kuma and Discord | Six monitors healthy; test and outage alerts verified |
-| Controlled incident exercise | Recovery reported; final recovery alert and cleanup pending |
+| Controlled incident exercise | Verified detection, DOWN/UP alerts and HTTP recovery; temporary container removed |
 
 [Linux homelab build records](docs/linux-homelab/README.md) · [Controlled outage exercise](docs/linux-homelab/07-incident-response-exercise.md)
 

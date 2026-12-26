@@ -94,8 +94,8 @@ See the [Linux homelab index](docs/linux-homelab/README.md) and [current handoff
 - [x] Docker/containerd storage, mount dependencies, container/Compose lifecycle and normal reboot (verified; missing-drive test pending).
 - [x] Uptime Kuma SQLite setup and six network/application/DNS monitors (verified).
 - [x] Discord test and controlled DOWN notification (verified).
-- [x] Controlled test monitor green after restart (completed—reported).
-- [ ] Verify post-recovery HTTP response and Discord UP notification; remove temporary test resources.
+- [x] Controlled test monitor green after restart; post-recovery HTTP 200 and Discord UP notification verified (two minutes of monitored downtime).
+- [x] Temporary container removed, permanent Uptime Kuma healthy, Docker/containerd active (verified); temporary monitor removal completed—reported.
 - [ ] Implement application/VM backup and test recovery; secure LAN management access.
 - [ ] Validate first KVM guest boot and workload storage safeguards.
 - [ ] Evaluate Nginx Proxy Manager and Wazuh for the native Linux host, then staged IAM services.
