@@ -9,6 +9,10 @@ This section indexes existing hands-on projects and future exercises. Detailed b
 | [Nginx Proxy Manager](https://github.com/ChrisGiggleman/nginx-proxy-manager-homelab) | Reverse proxy, local DNS/hosts resolution, persistent configuration, HTTP routing |
 | [Uptime Kuma](https://github.com/ChrisGiggleman/uptime-kuma-homelab) | Monitoring, outage/recovery verification, alerts and persistence |
 
+## Native Linux host — December 2026
+
+[Linux infrastructure and monitoring lab](../linux-homelab/README.md): dedicated storage, KVM/QEMU configuration, Docker Engine, containerd, Compose, service monitoring and Discord outage alerting. The earlier Docker Desktop/WSL2 projects remain separate. See the [handoff](../linux-homelab/HANDOFF.md) for outstanding verification.
+
 ## Planned
 - Linux troubleshooting with Bandit and SadServers.
 - Git branching exercises and GitHub Actions CI workflows.

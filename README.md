@@ -48,6 +48,21 @@ Separate GEEKOM mini PC
 
 The lab is **not bridged to the home LAN**; domain controller services remain on the VM's host-only segment. Documentation deliberately avoids sharing credentials or complete live configuration exports.
 
+## Featured lab: Linux infrastructure & incident alerting
+
+I repurposed a dedicated Linux Mint desktop for virtualization, Docker and service monitoring. This lab demonstrates storage separation, systemd mount safeguards, container networking, deployment validation and operational troubleshooting.
+
+| Capability | Current status |
+|---|---|
+| Linux host and five-drive storage | Verified |
+| Timeshift recovery | Snapshot created; restore pending |
+| KVM/QEMU | Management and storage verified; guest boot pending |
+| Docker Engine and Compose | Verified, including reboot behavior |
+| Uptime Kuma and Discord | Six monitors healthy; test and outage alerts verified |
+| Controlled incident exercise | Recovery reported; final recovery alert and cleanup pending |
+
+[Linux homelab build records](docs/linux-homelab/README.md) · [Controlled outage exercise](docs/linux-homelab/07-incident-response-exercise.md)
+
 ## Project portfolio
 
 | Project | Area | What it demonstrates |
@@ -59,7 +74,7 @@ The lab is **not bridged to the home LAN**; domain controller services remain on
 | [Uptime Kuma Homelab](https://github.com/ChrisGiggleman/uptime-kuma-homelab) | Observability | Service monitoring, outage/recovery testing, notifications |
 | [SOC 30-Day Challenge](https://github.com/ChrisGiggleman/SOC-30-Day-Challenge) | Cybersecurity | Structured security learning and practical exercises |
 
-The individual repositories contain the detailed implementation notes and files for those independent projects. This repository is the central navigation and progress hub, with dedicated write-ups for the Windows IAM lab.
+The individual repositories contain the detailed implementation notes and files for those independent projects. This repository is the central navigation and progress hub, with dedicated write-ups for the Windows IAM and native Linux infrastructure labs.
 
 ## Security project idea backlog
 
@@ -80,6 +95,7 @@ Start with the [master roadmap](ROADMAP.md). The new plans are proposed learning
 
 ## Documentation
 
+- [Linux infrastructure and monitoring lab](docs/linux-homelab/README.md)
 - [IAM Lab overview](docs/iam/README.md)
 - [Architecture & network boundaries](docs/iam/01-architecture.md)
 - [Windows Server deployment](docs/iam/02-domain-controller-deployment.md)

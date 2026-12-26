@@ -1,0 +1,56 @@
+# Linux infrastructure and service monitoring lab
+
+**Build period:** December 22–26, 2026  
+**Status:** Operational foundation; incident recovery observed, final alert verification and cleanup pending.
+
+## Objective
+
+I repurposed an older desktop as a dedicated Linux infrastructure platform to practice system administration, virtualization, container operations, service availability monitoring and incident response. The design separates operating system recovery from persistent application and VM data and uses repeatable configuration where possible.
+
+## Architecture
+
+```text
+Linux Mint 22.3 XFCE (Intel Core i7-3820, 4 cores / 8 threads, 32 GB RAM)
+├── OS disk (2 TB nominal, ext4)
+├── BACKUPS (1 TB nominal) — Timeshift system snapshots
+├── TRAINING (500 GB nominal)
+├── SCRATCH (500 GB nominal)
+└── HOMELAB (2 TB nominal)
+    ├── vms/ — libvirt storage pool
+    ├── docker/engine/ — Docker data root
+    ├── docker/containerd/ — containerd image/snapshot storage
+    ├── docker-projects/ — Compose files and application data
+    └── projects/ — future lab configurations
+
+Docker bridge network
+└── Uptime Kuma — loopback-only management interface
+    ├── HTTP self-check
+    ├── ICMP: host, gateway, external endpoint
+    ├── DNS: local resolver, external resolver
+    └── HTTPS outbound webhook → private Discord notification channel
+```
+
+## Evidence and results
+
+| Area | Result | Evidence |
+|---|---|---|
+| Linux installation and storage | Verified | Five detected disks, four dedicated mounts, zero fstab errors, active swap |
+| System recovery | Snapshot created | First RSYNC snapshot visible on dedicated backup disk; restore not tested |
+| KVM/QEMU | Management foundation verified | Hardware support, system connection without sudo, active storage pool and GUI; guest boot pending |
+| Docker/Compose | Verified | Image pull, container exit 0, Compose lifecycle, dedicated storage and service startup |
+| Monitoring | Verified | Six monitors healthy after correcting monitor type |
+| Notification delivery | Verified | Discord test and DOWN notification observed |
+| Recovery | Completed—reported | Test monitor returned to green; final UP notification and cleanup pending |
+
+## Build records
+
+- [01 — Host installation and validation](01-host-installation.md)
+- [02 — Storage and recovery](02-storage-and-recovery.md)
+- [03 — KVM virtualization](03-kvm-virtualization.md)
+- [04 — Docker infrastructure](04-docker-infrastructure.md)
+- [05 — Uptime Kuma monitoring](05-uptime-kuma-monitoring.md)
+- [06 — Discord alerting](06-discord-alerting.md)
+- [07 — Incident response exercise](07-incident-response-exercise.md)
+- [Handoff and next steps](HANDOFF.md)
+
+Evidence is transcribed from terminal output and dashboard observations. Public notes omit actual LAN addressing, disk UUIDs, local usernames, webhook secrets, and raw desktop screenshots. The Windows IAM lab and earlier WSL2 projects remain separate. This is a personal training environment, not a production deployment.

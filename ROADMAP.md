@@ -1,12 +1,12 @@
 # Project-Lab Roadmap
 
-Last updated: **2026-12-01**
+Last updated: **2026-12-26**
 
 Status vocabulary: **Verified** (command/output observed), **Completed—reported** (user reports success, not yet independently verified), **In progress**, **Planned**.
 
 ## Integrated learning priorities
 
-**Next session:** Group Policy Phase 1: read-only baseline on IAM-DC01 and IAM-CL01, then scope a safe test GPO to the Workstations OU. Alex integrated SMB/Kerberos verified; Jordan interactive domain sign-in/TGT verified and final Finance allow / IT deny tests user-reported passed. Retain remaining SYSVOL/NETLOGON verification.
+**Windows IAM next session:** Group Policy Phase 1: read-only baseline on IAM-DC01 and IAM-CL01, then scope a safe test GPO to the Workstations OU. Alex integrated SMB/Kerberos verified; Jordan interactive domain sign-in/TGT verified and final Finance allow / IT deny tests user-reported passed. Retain remaining SYSVOL/NETLOGON verification.
 
 - **Primary track:** workforce IAM and enterprise administration; [IAM engineering plan](docs/iam/engineering-learning-plan.md).
 - **Cross-cutting skill:** [scripting and automation curriculum](docs/automation/learning-plan.md) — PowerShell first, then Python, Bash, SQL/SPL/KQL; use guided practice followed by independent exercises and testing.
@@ -83,6 +83,22 @@ These are integrated learning tracks, not simultaneous deployments. Continue SC-
 - [ ] Git branching exercises and GitHub Actions practice
 - [ ] Explore Grafana metrics and dashboards
 - [ ] Evaluate Wazuh and other monitoring tools based on host resources
+
+### Native Linux infrastructure track (December 22–26)
+
+See the [Linux homelab index](docs/linux-homelab/README.md) and [current handoff](docs/linux-homelab/HANDOFF.md).
+
+- [x] Linux Mint and dedicated filesystems, reboot and service health (verified).
+- [x] Timeshift RSYNC snapshot on BACKUPS (verified creation; restore pending).
+- [x] KVM/QEMU management, user permissions, NAT network and dedicated pool (verified).
+- [x] Docker/containerd storage, mount dependencies, container/Compose lifecycle and normal reboot (verified; missing-drive test pending).
+- [x] Uptime Kuma SQLite setup and six network/application/DNS monitors (verified).
+- [x] Discord test and controlled DOWN notification (verified).
+- [x] Controlled test monitor green after restart (completed—reported).
+- [ ] Verify post-recovery HTTP response and Discord UP notification; remove temporary test resources.
+- [ ] Implement application/VM backup and test recovery; secure LAN management access.
+- [ ] Validate first KVM guest boot and workload storage safeguards.
+- [ ] Evaluate Nginx Proxy Manager and Wazuh for the native Linux host, then staged IAM services.
 
 ## Phase 5 — Cloud identity
 

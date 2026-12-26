@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-26 — Native Linux infrastructure and monitoring checkpoint
+- Built Linux Mint 22.3 XFCE on a dedicated desktop; verified five-drive layout, persistent mounts, swap, graphics and cleared a failed live-media checksum service.
+- Created first Timeshift RSYNC snapshot on the separate backup filesystem; OS restore not tested.
+- Verified KVM/QEMU management connection, default NAT network, user permissions and persistent 1.79 TiB VM pool; guest execution remains pending.
+- Installed Docker Engine and Compose; separated Docker/containerd storage, added mount-dependent startup safeguards, verified container/Compose lifecycle and normal reboot recovery.
+- Deployed local-only Uptime Kuma with persistent SQLite data; verified six network, DNS and HTTP monitors, corrected HTTPS-versus-ICMP configuration, and organized three monitor groups.
+- Verified Discord test and controlled outage notification. Test monitor recovery reported; post-recovery HTTP evidence, UP alert and cleanup pending.
+- Published sanitized [native Linux build records](docs/linux-homelab/README.md), [incident exercise](docs/linux-homelab/07-incident-response-exercise.md) and [handoff](docs/linux-homelab/HANDOFF.md). Existing Windows IAM and WSL2 project records retained.
+
 ## 2026-12-01 — Integrated Kerberos access and klist reference
 - Alex interactive domain sign-in, security token, AES-256 TGT, IAM-FS01 CIFS ticket and authorized IT/denied Finance operations verified by screenshots. 
 - Jordan interactive sign-in, Finance-only group token and AES-256 TGT verified by screenshot; user reports all final Finance-allow/IT-deny checks passed (no detailed final screenshot supplied).
