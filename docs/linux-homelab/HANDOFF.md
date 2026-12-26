@@ -11,11 +11,15 @@ This checkpoint preserves the Linux infrastructure track alongside the existing 
 - Uptime Kuma healthy, six permanent monitors configured, Discord test/DOWN/UP alerts verified.
 - Temporary Nginx outage exercise accepted: two minutes of monitored downtime, 4 ms recovery response, HTTP 200 after recovery, temporary container removed. Monitor cleanup completed—reported.
 
-## Resume at Step 28 — Application data backups
+- Uptime Kuma application backup, deployment metadata, isolated same-image recovery and SQLite integrity verified; nine monitor records recovered. Five verified real backups; lock contention and synthetic expiry tests passed. See [Lab 08](08-application-backup-and-recovery.md).
+- Daily timer enabled for 03:00 local time; first calendar-triggered run pending. Retention protects the initial recovery-tested copy and at least three verified copies; no real backup deleted.
 
-1. Establish application-consistent backup and restore testing for Uptime Kuma data; verify dedicated backup mount and permissions first.
-2. Design secure access from the main workstation (do not expose management interfaces publicly); consider DHCP reservation and independent monitoring.
-3. Verify KVM guest creation, boot and storage access before adding workload VMs. Evaluate Nginx Proxy Manager, Wazuh and IAM services in separate scoped milestones; none are deployed on this Linux host yet.
+## Resume after Step 28 — Operational verification and next scope
+
+1. Verify the first calendar-triggered backup on December 27, 2026; check timer history, complete journal sequence and production health. Avoid unnecessary manual restarts.
+2. Begin read-only Wazuh single-node feasibility and isolation assessment while waiting. Confirm CPU, memory, storage, Docker, kernel prerequisite and port conflicts before selecting a deployment; do not expose management interfaces or enroll agents yet.
+3. Preserve secure access design from the main workstation (consider DHCP reservation and independent monitoring) and KVM guest creation/boot/storage validation as separate pending milestones. Evaluate Nginx Proxy Manager and IAM services separately; none are deployed on this Linux host yet.
+4. Future backup improvements: off-host copy, independent failure notification, periodic restore verification, VM and OS recovery tests.
 
 ## Publication practice
 

@@ -1,7 +1,7 @@
 # Linux infrastructure and service monitoring lab
 
 **Build period:** December 22–26, 2026  
-**Status:** Operational foundation and controlled incident exercise complete.
+**Status:** Operational foundation, controlled incident exercise and application backup/recovery tests verified; first scheduled backup pending.
 
 ## Objective
 
@@ -12,9 +12,9 @@ I repurposed an older desktop as a dedicated Linux infrastructure platform to pr
 ```text
 Linux Mint 22.3 XFCE (Intel Core i7-3820, 4 cores / 8 threads, 32 GB RAM)
 ├── OS disk (2 TB nominal, ext4)
-├── BACKUPS (1 TB nominal) — Timeshift system snapshots
+├── BACKUPS (1 TB nominal) — Timeshift snapshots and verified application backups
 ├── TRAINING (500 GB nominal)
-├── SCRATCH (500 GB nominal)
+├── SCRATCH (500 GB nominal) — isolated recovery/retention test workspace
 └── HOMELAB (2 TB nominal)
     ├── vms/ — libvirt storage pool
     ├── docker/engine/ — Docker data root
@@ -41,6 +41,8 @@ Docker bridge network
 | Monitoring | Verified | Six monitors healthy after correcting monitor type |
 | Notification delivery | Verified | Discord test, DOWN and UP notifications observed |
 | Recovery | Verified | Monitor Up, HTTP 200, two minutes of monitored downtime, temporary container removed; monitor removal reported |
+| Application disaster recovery | Verified | Restored SQLite integrity, nine monitor records, isolated container healthy; production unaffected during recovery |
+| Backup automation and retention | Verified controlled tests | Five verified backups; contention and disposable expiry tests passed; daily timer active, first scheduled execution pending |
 
 ## Build records
 
@@ -51,6 +53,7 @@ Docker bridge network
 - [05 — Uptime Kuma monitoring](05-uptime-kuma-monitoring.md)
 - [06 — Discord alerting](06-discord-alerting.md)
 - [07 — Incident response exercise](07-incident-response-exercise.md)
+- [08 — Application backup, disaster recovery and retention](08-application-backup-and-recovery.md)
 - [Handoff and next steps](HANDOFF.md)
 
 Evidence is transcribed from terminal output and dashboard observations. Public notes omit actual LAN addressing, disk UUIDs, local usernames, webhook secrets, and raw desktop screenshots. The Windows IAM lab and earlier WSL2 projects remain separate. This is a personal training environment, not a production deployment.

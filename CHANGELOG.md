@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26 — Application backup and disaster recovery automation verified
+- Verified application-consistent Uptime Kuma backup, deployment metadata, isolated same-image boot, SQLite integrity and nine recovered monitor records; production remained healthy during isolated recovery.
+- Installed and tested root-only backup/retention scripts, systemd service and daily persistent timer; five verified backups, original restore-tested copy protected. First calendar-triggered backup remains pending.
+- Verified lock contention rejects overlapping jobs without restart or inventory changes; synthetic retention removed exactly one eligible expired directory and preserved seven others. No real backup deleted.
+- Documented the integration troubleshooting and limitations in [Lab 08](docs/linux-homelab/08-application-backup-and-recovery.md); next: scheduled-run verification and read-only Wazuh feasibility assessment.
+
 ## 2026-12-26 — Controlled outage and recovery exercise accepted
 - Verified the Discord recovery alert at 07:33:52 EST following the DOWN alert at 07:31:52 EST. Uptime Kuma reported two minutes of monitored downtime and a 4 ms recovery response time; actual failure injection time was not recorded.
 - Confirmed post-recovery HTTP 200, removed the temporary Nginx container, and verified only the healthy Uptime Kuma container remained with Docker and containerd active. Temporary monitor cleanup reported complete.

@@ -96,9 +96,12 @@ See the [Linux homelab index](docs/linux-homelab/README.md) and [current handoff
 - [x] Discord test and controlled DOWN notification (verified).
 - [x] Controlled test monitor green after restart; post-recovery HTTP 200 and Discord UP notification verified (two minutes of monitored downtime).
 - [x] Temporary container removed, permanent Uptime Kuma healthy, Docker/containerd active (verified); temporary monitor removal completed—reported.
-- [ ] Implement application/VM backup and test recovery; secure LAN management access.
+- [x] Uptime Kuma application backup and isolated SQLite restore (verified; nine recovered monitor records). See [Lab 08](docs/linux-homelab/08-application-backup-and-recovery.md).
+- [x] Systemd backup service, daily timer setup, safe retention, lock contention and synthetic expiry tests (verified).
+- [ ] Verify first calendar-triggered backup, add independent failure alerts and off-host copies; schedule recurring restore tests.
+- [ ] Implement VM backups and test recovery; design secure LAN management access.
 - [ ] Validate first KVM guest boot and workload storage safeguards.
-- [ ] Evaluate Nginx Proxy Manager and Wazuh for the native Linux host, then staged IAM services.
+- [ ] Evaluate Wazuh single-node capacity and isolation before installing; assess Nginx Proxy Manager and staged IAM services separately.
 
 ## Phase 5 — Cloud identity
 
