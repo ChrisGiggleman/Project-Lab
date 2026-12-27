@@ -54,7 +54,7 @@ Systemd daily timer → oneshot service → backup script → retention script a
 | Integrated retention | Five verified real backups, zero removed; protected initial copy preserved |
 | Lock contention | Deliberate simultaneous attempt rejected, journal recorded failure; production start time and backup inventory unchanged; intentional failed state reset |
 | Synthetic expiry test | Eight disposable directories: one eligible expired copy removed; seven retained (minimum inventory, protected, corrupt, unexpected contents, incomplete); live inventory and production script unchanged; no production restart; fixtures cleaned up |
-| First unattended run (Dec 27) | Scheduled 03:00; host suspended; timer triggered at 06:21:30 on resume, completed 06:21:59; 312 KiB backup directory, six verified backups, zero expired copies removed; all three manifests' file checks passed again on independent review |
+| First unattended run (Dec 27) | Scheduled 03:00; host suspended; timer triggered at 06:21:30 on resume, completed 06:21:59; 312 KiB backup directory, six verified backups, zero expired copies removed; all three file checksum checks passed again on independent review |
 
 ## Troubleshooting and lessons
 
