@@ -1,7 +1,7 @@
 # Linux infrastructure and service monitoring lab
 
-**Build period:** December 22–26, 2026  
-**Status:** Operational foundation, controlled incident exercise and application backup/recovery tests verified; first scheduled backup pending.
+**Build period:** December 22–27, 2026  
+**Status:** Operational foundation, backup/recovery with unattended catch-up, Wazuh SIEM and SOC-001–004 verified; punctual next backup and advanced SOC exercises pending.
 
 ## Objective
 
@@ -28,6 +28,12 @@ Docker bridge network
     ├── ICMP: host, gateway, external endpoint
     ├── DNS: local resolver, external resolver
     └── HTTPS outbound webhook → private Discord notification channel
+
+Separate Wazuh Docker bridge network
+├── Manager — local-only agent listener
+├── Indexer — internal, no published port
+└── Dashboard — loopback-only HTTPS
+Native Linux agent → TLS-secured manager listener
 ```
 
 ## Evidence and results
@@ -42,7 +48,9 @@ Docker bridge network
 | Notification delivery | Verified | Discord test, DOWN and UP notifications observed |
 | Recovery | Verified | Monitor Up, HTTP 200, two minutes of monitored downtime, temporary container removed; monitor removal reported |
 | Application disaster recovery | Verified | Restored SQLite integrity, nine monitor records, isolated container healthy; production unaffected during recovery |
-| Backup automation and retention | Verified controlled tests | Five verified backups; contention and disposable expiry tests passed; daily timer active, first scheduled execution pending |
+| Backup automation and retention | Verified controlled and unattended catch-up | Six verified backups; original retained; catch-up after overnight suspend succeeded; punctual 03:00 execution pending |
+| Unexpected restart recovery | Verified | Disk mounts, four healthy Docker containers, native agent connected |
+| Wazuh SOC validation | Verified | Single native Linux endpoint; privileged command, failed authentication, benign-alert triage and three FIM lifecycle findings |
 
 ## Build records
 
@@ -54,6 +62,7 @@ Docker bridge network
 - [06 — Discord alerting](06-discord-alerting.md)
 - [07 — Incident response exercise](07-incident-response-exercise.md)
 - [08 — Application backup, disaster recovery and retention](08-application-backup-and-recovery.md)
+- [09 — Wazuh SIEM and controlled SOC validation](09-wazuh-siem-and-soc-validation.md)
 - [Handoff and next steps](HANDOFF.md)
 
 Evidence is transcribed from terminal output and dashboard observations. Public notes omit actual LAN addressing, disk UUIDs, local usernames, webhook secrets, and raw desktop screenshots. The Windows IAM lab and earlier WSL2 projects remain separate. This is a personal training environment, not a production deployment.
