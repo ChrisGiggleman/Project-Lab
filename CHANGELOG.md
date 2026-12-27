@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-27 — Wazuh SOC validation, unattended backup and restart recovery
+- Deployed version-pinned Wazuh 5.0.0 manager/indexer/dashboard with loopback-only TLS access; enrolled one native Linux endpoint and verified service/agent health.
+- Verified SOC-001 privileged command, SOC-002 high-severity benign Anacron alert triage, SOC-003 failed authentication and SOC-004 real-time file creation/modification/deletion; documented evidence and limitations in [Lab 09](docs/linux-homelab/09-wazuh-siem-and-soc-validation.md).
+- First unattended backup caught up on resume at 06:21 local after overnight suspend; six verified backups, 312 KiB latest directory, 29-second workflow, zero removed, checksums independently passed. Punctual 03:00 execution still pending.
+- Unexpected forced restart recovery verified: disks and Docker/agent startup and health. Corrected RTC mode to UTC and confirmed XFCE inactivity sleep Never; Firefox acceleration disabled for crash troubleshooting, stability pending.
+- Next: SOC-005 vulnerability investigation, then SCA, custom detection/incident reporting, Wazuh restore testing and independent service monitoring.
+
 ## 2026-12-26 — Application backup and disaster recovery automation verified
 - Verified application-consistent Uptime Kuma backup, deployment metadata, isolated same-image boot, SQLite integrity and nine recovered monitor records; production remained healthy during isolated recovery.
 - Installed and tested root-only backup/retention scripts, systemd service and daily persistent timer; five verified backups, original restore-tested copy protected. First calendar-triggered backup remains pending.
