@@ -1,6 +1,6 @@
 # Project-Lab Roadmap
 
-Last updated: **2026-12-26**
+Last updated: **2026-12-27**
 
 Status vocabulary: **Verified** (command/output observed), **Completed—reported** (user reports success, not yet independently verified), **In progress**, **Planned**.
 
@@ -82,9 +82,9 @@ These are integrated learning tracks, not simultaneous deployments. Continue SC-
 - [ ] Linux troubleshooting challenge write-ups
 - [ ] Git branching exercises and GitHub Actions practice
 - [ ] Explore Grafana metrics and dashboards
-- [ ] Evaluate Wazuh and other monitoring tools based on host resources
+- [x] Evaluate hardware and securely deploy Wazuh single-node; validate native endpoint and first SOC exercises
 
-### Native Linux infrastructure track (December 22–26)
+### Native Linux infrastructure track (December 22–27)
 
 See the [Linux homelab index](docs/linux-homelab/README.md) and [current handoff](docs/linux-homelab/HANDOFF.md).
 
@@ -98,10 +98,13 @@ See the [Linux homelab index](docs/linux-homelab/README.md) and [current handoff
 - [x] Temporary container removed, permanent Uptime Kuma healthy, Docker/containerd active (verified); temporary monitor removal completed—reported.
 - [x] Uptime Kuma application backup and isolated SQLite restore (verified; nine recovered monitor records). See [Lab 08](docs/linux-homelab/08-application-backup-and-recovery.md).
 - [x] Systemd backup service, daily timer setup, safe retention, lock contention and synthetic expiry tests (verified).
-- [ ] Verify first calendar-triggered backup, add independent failure alerts and off-host copies; schedule recurring restore tests.
+- [x] Verify first unattended calendar catch-up backup after suspend; six verified backups and retention success; all three files passed checksum re-verification.
+- [x] Verify unexpected restart recovery; correct RTC to UTC; confirm XFCE inactivity sleep set to Never (current configuration).
+- [ ] Verify punctual 03:00 backup during an unsuspended night; add independent failure alerts and off-host copies; schedule recurring restore tests.
 - [ ] Implement VM backups and test recovery; design secure LAN management access.
 - [ ] Validate first KVM guest boot and workload storage safeguards.
-- [ ] Evaluate Wazuh single-node capacity and isolation before installing; assess Nginx Proxy Manager and staged IAM services separately.
+- [x] Deploy Wazuh 5.0.0 single-node with loopback-only dashboard and agent listener; native Linux agent connected and enabled. See [Lab 09](docs/linux-homelab/09-wazuh-siem-and-soc-validation.md).
+- [ ] Wazuh backup/restore, independent health monitoring, staged remote agents and secure access; assess Nginx Proxy Manager and IAM services separately.
 
 ## Phase 5 — Cloud identity
 
@@ -113,7 +116,8 @@ See the [Linux homelab index](docs/linux-homelab/README.md) and [current handoff
 
 - [ ] Practice TryHackMe SOC investigations; retain original notes without publishing restricted content
 - [ ] Enable scoped Windows audit policy and Sysmon; verify controlled events
-- [ ] Assess hardware and deploy one SIEM (Wazuh proposed); ingest lab telemetry and validate a detection
+- [x] Deploy Wazuh and ingest native Linux telemetry; validate SOC-001 privileged command, SOC-002 benign high-severity alert triage, SOC-003 failed authentication and SOC-004 creation/modification/deletion.
+- [ ] SOC-005 vulnerability investigation; SOC-006 security configuration assessment; SOC-007 custom detection rules; SOC-008 incident reporting.
 - [ ] Learn Splunk SPL and Sentinel KQL using suitable training/sandbox environments
 - [ ] Document identity-related alerts, triage, false-positive tests and incident reports
 - [ ] Evaluate Sigma/YARA, vulnerability assessment, Wireshark/Zeek/Suricata, threat intelligence and forensics in sequence
