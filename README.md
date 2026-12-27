@@ -59,10 +59,11 @@ I repurposed a dedicated Linux Mint desktop for virtualization, Docker and servi
 | KVM/QEMU | Management and storage verified; guest boot pending |
 | Docker Engine and Compose | Verified, including reboot behavior |
 | Uptime Kuma and Discord | Six-monitor baseline healthy; test and outage alerts verified |
-| Application backup, recovery and retention | Verified controlled tests; five backups, isolated recovery of nine monitor records; first scheduled run pending |
+| Application backup, recovery and retention | Six verified backups; isolated recovery of nine monitor records; unattended catch-up after suspend verified, punctual 03:00 execution pending |
+| Wazuh SIEM and endpoint detection | Wazuh 5.0.0 and native Linux agent healthy; privileged command, authentication failure, benign-alert triage and FIM lifecycle verified |
 | Controlled incident exercise | Verified detection, DOWN/UP alerts and HTTP recovery; temporary container removed |
 
-[Linux homelab build records](docs/linux-homelab/README.md) · [Controlled outage exercise](docs/linux-homelab/07-incident-response-exercise.md) · [Backup and disaster recovery](docs/linux-homelab/08-application-backup-and-recovery.md)
+[Linux homelab build records](docs/linux-homelab/README.md) · [Controlled outage exercise](docs/linux-homelab/07-incident-response-exercise.md) · [Backup and disaster recovery](docs/linux-homelab/08-application-backup-and-recovery.md) · [Wazuh SIEM & SOC exercises](docs/linux-homelab/09-wazuh-siem-and-soc-validation.md)
 
 ## Project portfolio
 
