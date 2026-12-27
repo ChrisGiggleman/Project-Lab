@@ -1,7 +1,7 @@
 # 08 — Application backup, disaster recovery and retention
 
 **Date:** 2026-12-26  
-**Status:** Controlled backup, restoration, automation and retention tests verified; first calendar-triggered execution pending (2026-12-27, 03:00 local time).
+**Status:** Controlled backup, restoration, automation and retention tests verified; unattended missed-calendar catch-up verified on 2026-12-27. Execution at the intended 03:00 without suspend remains pending.
 
 ## Objective
 
@@ -54,7 +54,7 @@ Systemd daily timer → oneshot service → backup script → retention script a
 | Integrated retention | Five verified real backups, zero removed; protected initial copy preserved |
 | Lock contention | Deliberate simultaneous attempt rejected, journal recorded failure; production start time and backup inventory unchanged; intentional failed state reset |
 | Synthetic expiry test | Eight disposable directories: one eligible expired copy removed; seven retained (minimum inventory, protected, corrupt, unexpected contents, incomplete); live inventory and production script unchanged; no production restart; fixtures cleaned up |
-| First calendar-triggered run | Timer enabled and waiting; no scheduled run observed as of checkpoint |
+| First unattended run (Dec 27) | Scheduled 03:00; host suspended; timer triggered at 06:21:30 on resume, completed 06:21:59; 312 KiB backup directory, six verified backups, zero expired copies removed; all three manifests' file checks passed again on independent review |
 
 ## Troubleshooting and lessons
 
@@ -62,6 +62,13 @@ Systemd daily timer → oneshot service → backup script → retention script a
 - A transient browser socket disconnect during the controlled restart resolved after reconnection. The Docker stop flag was changed from deprecated `--time` to `--timeout`.
 - Integration initially stopped silently because a check expected the command on the exact last line, including trailing blanks. Inspecting the journal revealed retention had not run despite backup success. Corrected the check to use the last non-empty line and preserved a rollback copy; reran the combined workflow.
 - A retention preview lists age-eligible candidates; the actual apply stage performs additional content checks, so a candidate with unexpected files was correctly preserved. Preview is not a guarantee of deletion.
+
+## December 27 — Schedule investigation and recovery
+
+- The host entered deep suspend on December 26 at 15:31:36 and resumed on December 27 at 06:21:30 (local EST). The backup timer and journal recorded the same wake time as the unattended backup start; no evidence of a 03:00 execution. The persistent timer has wake disabled, so it did not wake the sleeping workstation.
+- Graceful application stop, archive, restart, health check, checksums and retention all completed successfully. After a subsequent unexpected host restart, five disks/mounts were present, Docker and all four containers (including Wazuh) healthy, native agent connected. Latest backup independently rechecked: archive, Compose and image-info checksums OK.
+- A separate five-hour boot timestamp discrepancy was consistent with RTC holding UTC while configured as local. Corrected RTC mode to UTC, verified NTP synchronization, America/New_York timezone and UTC in /etc/adjtime. Reboot testing after this clock correction is pending.
+- XFCE Power Manager 4.18.3 screenshot confirmed system inactivity sleep set to Never (configuration value 14). Monitor power saving and locking can be maintained independently. Confirm continuous uptime and the next 03:00 execution; no new sleep episode has yet been tested. Firefox hardware acceleration was disabled separately during browser crash troubleshooting; stability is still being observed.
 
 ## Operator verification
 
@@ -81,10 +88,10 @@ Review the timestamp and complete journal sequence for an actual timer-triggered
 - Local backups on a second physical disk do not protect against whole-host loss, theft or compromised root access. Off-host/offsite copies and independent failure alerts remain future work.
 - Database integrity and count were verified; individual restored monitor settings, authenticated recovery dashboard access and external notification delivery were not tested in the isolated clone.
 - Recovery used an image already present locally; offline recovery of the image itself, Timeshift OS restoration, VM backups, missing-drive fault injection and periodic restore testing remain pending.
-- The first overnight execution must be verified separately. No automated deletion of real backups was exercised; deletion was verified with synthetic fixtures only.
+- The first unattended catch-up execution is verified; punctual execution during an unsuspended night remains pending. No automated deletion of real backups was exercised; deletion was verified with synthetic fixtures only.
 
 ## Next step
 
-Verify the first scheduled run, then continue staged secure management, KVM guest validation and Wazuh feasibility assessment. No Wazuh services or ports have been deployed by this checkpoint.
+Verify the next 03:00 run with the host awake, add off-host copies and independent backup failure alerts. Continue separate [Wazuh deployment and SOC validation](09-wazuh-siem-and-soc-validation.md) and staged secure management/KVM guest validation.
 
 [Back to Linux homelab index](README.md)
