@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 — Vulnerability remediation, SCA and Linux Audit validation
+- SOC-005: identified six yt-dlp findings (five High, one Medium); simulated alternatives, removed unused yt-dlp and Hypnotix, preserved Celluloid/libmpv2, and verified subsequent inventory had no vulnerabilities found.
+- SOC-006: recorded CIS benchmark baseline and reassessment (62 → 66 passed, 90 → 87 failed, 38 → 37 N/A, 40.789% → 43.137%). Individual changed checks not separately compared.
+- Installed and validated auditd, scoped rule, local event correlation, host-agent audit integration and rule-specific Medium finding; enabled mount-aware loader and verified controlled recovery without restarting auditd. No lost events or backlog at health check; four containers healthy; reboot persistence and original-login attribution pending.
+- Published nine sanitized [Wazuh dashboard captures](screenshots/linux-wazuh/README.md) and expanded [Lab 09](docs/linux-homelab/09-wazuh-siem-and-soc-validation.md). Next: SOC-007, SOC-008, targeted SCA review and Wazuh recovery.
+
 ## 2026-12-27 — Wazuh SOC validation, unattended backup and restart recovery
 - Deployed version-pinned Wazuh 5.0.0 manager/indexer/dashboard with loopback-only TLS access; enrolled one native Linux endpoint and verified service/agent health.
 - Verified SOC-001 privileged command, SOC-002 high-severity benign Anacron alert triage, SOC-003 failed authentication and SOC-004 real-time file creation/modification/deletion; documented evidence and limitations in [Lab 09](docs/linux-homelab/09-wazuh-siem-and-soc-validation.md).

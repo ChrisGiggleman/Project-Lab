@@ -117,7 +117,10 @@ See the [Linux homelab index](docs/linux-homelab/README.md) and [current handoff
 - [ ] Practice TryHackMe SOC investigations; retain original notes without publishing restricted content
 - [ ] Enable scoped Windows audit policy and Sysmon; verify controlled events
 - [x] Deploy Wazuh and ingest native Linux telemetry; validate SOC-001 privileged command, SOC-002 benign high-severity alert triage, SOC-003 failed authentication and SOC-004 creation/modification/deletion.
-- [ ] SOC-005 vulnerability investigation; SOC-006 security configuration assessment; SOC-007 custom detection rules; SOC-008 incident reporting.
+- [x] SOC-005 vulnerability investigation, dependency review, controlled remediation and inventory reassessment (six observed findings → zero).
+- [x] SOC-006 SCA baseline/reassessment and scoped Linux Audit integration, rule-specific finding and controlled rule recovery (verified; 40.789% → 43.137%).
+- [ ] Review remaining SCA controls for applicability; verify audit rule after planned reboot and investigate original-login attribution.
+- [ ] SOC-007 custom Wazuh detection rules; SOC-008 incident reporting.
 - [ ] Learn Splunk SPL and Sentinel KQL using suitable training/sandbox environments
 - [ ] Document identity-related alerts, triage, false-positive tests and incident reports
 - [ ] Evaluate Sigma/YARA, vulnerability assessment, Wireshark/Zeek/Suricata, threat intelligence and forensics in sequence

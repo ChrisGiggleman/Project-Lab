@@ -1,7 +1,7 @@
 # Linux infrastructure and service monitoring lab
 
 **Build period:** December 22–27, 2026  
-**Status:** Operational foundation, backup/recovery with unattended catch-up, Wazuh SIEM and SOC-001–004 verified; punctual next backup and advanced SOC exercises pending.
+**Status:** Operational foundation, backup/recovery with unattended catch-up, Wazuh SIEM and SOC-001–005 verified; SOC-006 assessment and scoped Linux Audit telemetry/recovery verified; punctual next backup and advanced SOC work pending.
 
 ## Objective
 
@@ -51,6 +51,8 @@ Native Linux agent → TLS-secured manager listener
 | Backup automation and retention | Verified controlled and unattended catch-up | Six verified backups; original retained; catch-up after overnight suspend succeeded; punctual 03:00 execution pending |
 | Unexpected restart recovery | Verified | Disk mounts, four healthy Docker containers, native agent connected |
 | Wazuh SOC validation | Verified | Single native Linux endpoint; privileged command, failed authentication, benign-alert triage and three FIM lifecycle findings |
+| Vulnerability management | Verified | Six detected yt-dlp findings reduced to zero observed after safe package removal and inventory reassessment |
+| SCA and Linux Audit | Verified, scoped | Score 40.789% → 43.137%; local audit events and Wazuh findings, mount-aware loader and controlled recovery verified; cold boot pending |
 
 ## Build records
 
@@ -64,5 +66,6 @@ Native Linux agent → TLS-secured manager listener
 - [08 — Application backup, disaster recovery and retention](08-application-backup-and-recovery.md)
 - [09 — Wazuh SIEM and controlled SOC validation](09-wazuh-siem-and-soc-validation.md)
 - [Handoff and next steps](HANDOFF.md)
+- [Sanitized dashboard screenshot evidence](../../screenshots/linux-wazuh/README.md)
 
 Evidence is transcribed from terminal output and dashboard observations. Public notes omit actual LAN addressing, disk UUIDs, local usernames, webhook secrets, and raw desktop screenshots. The Windows IAM lab and earlier WSL2 projects remain separate. This is a personal training environment, not a production deployment.

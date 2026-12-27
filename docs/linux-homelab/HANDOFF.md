@@ -15,12 +15,14 @@ This checkpoint preserves the Linux infrastructure track alongside the existing 
 - Daily timer enabled for 03:00 local time; first unattended catch-up completed 06:21:30–06:21:59 on system resume (Dec 27). Latest archive and both deployment checksums independently verified. Retention protects the initial recovery-tested copy and at least three verified copies; no real backup deleted.
 - Subsequent forced restart recovery verified: all five disks/mounts, four healthy containers and native agent connection. RTC corrected to UTC, and XFCE 4.18.3 inactivity sleep confirmed Never; next punctual 03:00 backup and post-clock-correction reboot not yet verified.
 - Wazuh 5.0.0 manager, indexer, dashboard and one native Linux agent healthy; local-only TLS access. SOC-001 through SOC-004 verified, including all three FIM lifecycle events. See [Lab 09](09-wazuh-siem-and-soc-validation.md).
+- SOC-005 vulnerability removal verified: six reported yt-dlp findings (five High, one Medium) cleared; only yt-dlp and Hypnotix removed, Celluloid/libmpv2 preserved; inventory subsequently showed no vulnerabilities found.
+- SOC-006 configuration assessment: 62 → 66 passed, 90 → 87 failed, 38 → 37 N/A; score 40.789% → 43.137%. Scoped Linux Audit installed, local and Wazuh telemetry verified, mount-aware rule loader enabled and recovery tested without restarting auditd. Full reboot and original-login attribution remain pending.
 - Firefox experienced repeat crashes; hardware acceleration disabled as a diagnostic measure. Stability not yet confirmed.
 
-## Resume — SOC-005 vulnerability investigation
+## Resume — SOC-007 custom Wazuh detection validation
 
-1. Inspect Wazuh vulnerability inventory and scanner status without modifying packages; distinguish observed vulnerabilities and affected versions from remediation proposals.
-2. Continue SOC-006 SCA, SOC-007 custom detection rules and SOC-008 incident reporting. Preserve local-only security boundaries and original configuration.
+1. Plan a scoped custom Wazuh detection with benign positive and negative test cases; preserve existing rules and validate configuration before any deployment.
+2. Continue SOC-008 incident reporting, risk-based review of remaining SCA checks, and confirm audit-rule startup in a planned reboot; resolve audit original-login attribution separately. Preserve local-only security boundaries and original configuration.
 3. Verify the next 03:00 local backup while the host remains awake; monitor browser stability and retain screen locking. Avoid unnecessary restarts.
 4. Build and restore-test Wazuh backups; add independent health monitoring, off-host backup copies and periodic restore verification. Plan Windows/AD endpoints only after backup and secure access design.
 5. Preserve KVM guest creation/boot/storage validation and VM/OS recovery as separate pending milestones. Nginx Proxy Manager and IAM services are not yet deployed on this Linux host.

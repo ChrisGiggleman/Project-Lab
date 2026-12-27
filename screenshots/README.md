@@ -16,3 +16,7 @@ Screenshots can demonstrate technical results, but all images must be reviewed b
 - Use generic labels if documenting architecture; do not publish full logs from real systems.
 
 Screenshots are optional: short, sanitized command output and test summaries are also acceptable evidence.
+
+## Published Linux/Wazuh evidence
+
+See [SOC evidence gallery — December 26–27, 2026](linux-wazuh/README.md) for nine reviewed, redacted dashboard captures of observed results. Originals are retained privately; screenshots do not replace contextual verification and limitations in the lab write-up.
