@@ -1,4 +1,4 @@
-# Linux homelab checkpoint — 2026-12-26
+# Linux homelab checkpoint — 2026-12-27
 
 ## Current status
 
@@ -11,15 +11,19 @@ This checkpoint preserves the Linux infrastructure track alongside the existing 
 - Uptime Kuma healthy, six permanent monitors configured, Discord test/DOWN/UP alerts verified.
 - Temporary Nginx outage exercise accepted: two minutes of monitored downtime, 4 ms recovery response, HTTP 200 after recovery, temporary container removed. Monitor cleanup completed—reported.
 
-- Uptime Kuma application backup, deployment metadata, isolated same-image recovery and SQLite integrity verified; nine monitor records recovered. Five verified real backups; lock contention and synthetic expiry tests passed. See [Lab 08](08-application-backup-and-recovery.md).
-- Daily timer enabled for 03:00 local time; first calendar-triggered run pending. Retention protects the initial recovery-tested copy and at least three verified copies; no real backup deleted.
+- Uptime Kuma application backup, deployment metadata, isolated same-image recovery and SQLite integrity verified; nine monitor records recovered. Six verified real backups; lock contention and synthetic expiry tests passed. See [Lab 08](08-application-backup-and-recovery.md).
+- Daily timer enabled for 03:00 local time; first unattended catch-up completed 06:21:30–06:21:59 on system resume (Dec 27). Latest archive and both deployment checksums independently verified. Retention protects the initial recovery-tested copy and at least three verified copies; no real backup deleted.
+- Subsequent forced restart recovery verified: all five disks/mounts, four healthy containers and native agent connection. RTC corrected to UTC, and XFCE 4.18.3 inactivity sleep confirmed Never; next punctual 03:00 backup and post-clock-correction reboot not yet verified.
+- Wazuh 5.0.0 manager, indexer, dashboard and one native Linux agent healthy; local-only TLS access. SOC-001 through SOC-004 verified, including all three FIM lifecycle events. See [Lab 09](09-wazuh-siem-and-soc-validation.md).
+- Firefox experienced repeat crashes; hardware acceleration disabled as a diagnostic measure. Stability not yet confirmed.
 
-## Resume after Step 28 — Operational verification and next scope
+## Resume — SOC-005 vulnerability investigation
 
-1. Verify the first calendar-triggered backup on December 27, 2026; check timer history, complete journal sequence and production health. Avoid unnecessary manual restarts.
-2. Begin read-only Wazuh single-node feasibility and isolation assessment while waiting. Confirm CPU, memory, storage, Docker, kernel prerequisite and port conflicts before selecting a deployment; do not expose management interfaces or enroll agents yet.
-3. Preserve secure access design from the main workstation (consider DHCP reservation and independent monitoring) and KVM guest creation/boot/storage validation as separate pending milestones. Evaluate Nginx Proxy Manager and IAM services separately; none are deployed on this Linux host yet.
-4. Future backup improvements: off-host copy, independent failure notification, periodic restore verification, VM and OS recovery tests.
+1. Inspect Wazuh vulnerability inventory and scanner status without modifying packages; distinguish observed vulnerabilities and affected versions from remediation proposals.
+2. Continue SOC-006 SCA, SOC-007 custom detection rules and SOC-008 incident reporting. Preserve local-only security boundaries and original configuration.
+3. Verify the next 03:00 local backup while the host remains awake; monitor browser stability and retain screen locking. Avoid unnecessary restarts.
+4. Build and restore-test Wazuh backups; add independent health monitoring, off-host backup copies and periodic restore verification. Plan Windows/AD endpoints only after backup and secure access design.
+5. Preserve KVM guest creation/boot/storage validation and VM/OS recovery as separate pending milestones. Nginx Proxy Manager and IAM services are not yet deployed on this Linux host.
 
 ## Publication practice
 
