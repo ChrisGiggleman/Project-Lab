@@ -60,10 +60,10 @@ I repurposed a dedicated Linux Mint desktop for virtualization, Docker and servi
 | Docker Engine and Compose | Verified, including reboot behavior |
 | Uptime Kuma and Discord | Six-monitor baseline healthy; test and outage alerts verified |
 | Application backup, recovery and retention | Six verified backups; isolated recovery of nine monitor records; unattended catch-up after suspend verified, punctual 03:00 execution pending |
-| Wazuh SIEM and endpoint detection | Wazuh 5.0.0 and native Linux agent healthy; SOC-001–005 verified; six observed vulnerabilities cleared; SCA 40.789% → 43.137%; scoped Linux Audit integration and recovery verified |
+| Wazuh SIEM and endpoint detection | Wazuh 5.0.0 and native Linux agent healthy; SOC-001–005 verified; six observed vulnerabilities cleared; SCA 40.789% → 43.137%; scoped Linux Audit integration and recovery verified; SOC-007 custom detection active, eight validation checks and two live findings verified |
 | Controlled incident exercise | Verified detection, DOWN/UP alerts and HTTP recovery; temporary container removed |
 
-[Linux homelab build records](docs/linux-homelab/README.md) · [Controlled outage exercise](docs/linux-homelab/07-incident-response-exercise.md) · [Backup and disaster recovery](docs/linux-homelab/08-application-backup-and-recovery.md) · [Wazuh SIEM & SOC exercises](docs/linux-homelab/09-wazuh-siem-and-soc-validation.md) · [Dashboard evidence gallery](screenshots/linux-wazuh/README.md)
+[Linux homelab build records](docs/linux-homelab/README.md) · [Controlled outage exercise](docs/linux-homelab/07-incident-response-exercise.md) · [Backup and disaster recovery](docs/linux-homelab/08-application-backup-and-recovery.md) · [Wazuh SIEM & SOC exercises](docs/linux-homelab/09-wazuh-siem-and-soc-validation.md) · [SOC-007 custom detection engineering](docs/linux-homelab/10-custom-wazuh-detection-engineering.md) · [Dashboard evidence gallery](screenshots/linux-wazuh/README.md)
 
 ## Project portfolio
 

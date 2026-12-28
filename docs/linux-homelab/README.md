@@ -1,7 +1,7 @@
 # Linux infrastructure and service monitoring lab
 
-**Build period:** December 22–27, 2026  
-**Status:** Operational foundation, backup/recovery with unattended catch-up, Wazuh SIEM and SOC-001–005 verified; SOC-006 assessment and scoped Linux Audit telemetry/recovery verified; punctual next backup and advanced SOC work pending.
+**Build period:** December 22–28, 2026  
+**Status:** Operational foundation, backup/recovery with unattended catch-up, Wazuh SIEM and SOC-001–005 verified; SOC-006 assessment and scoped Linux Audit telemetry/recovery verified; SOC-007 custom detection engineering and two live findings verified; punctual next backup and reboot validation pending.
 
 ## Objective
 
@@ -53,6 +53,7 @@ Native Linux agent → TLS-secured manager listener
 | Wazuh SOC validation | Verified | Single native Linux endpoint; privileged command, failed authentication, benign-alert triage and three FIM lifecycle findings |
 | Vulnerability management | Verified | Six detected yt-dlp findings reduced to zero observed after safe package removal and inventory reassessment |
 | SCA and Linux Audit | Verified, scoped | Score 40.789% → 43.137%; local audit events and Wazuh findings, mount-aware loader and controlled recovery verified; cold boot pending |
+| SOC-007 custom detection | Verified, scoped | Eight controlled checks and two live findings; active scheduled Custom detector, original file baseline restored; reboot persistence pending |
 
 ## Build records
 
@@ -65,6 +66,7 @@ Native Linux agent → TLS-secured manager listener
 - [07 — Incident response exercise](07-incident-response-exercise.md)
 - [08 — Application backup, disaster recovery and retention](08-application-backup-and-recovery.md)
 - [09 — Wazuh SIEM and controlled SOC validation](09-wazuh-siem-and-soc-validation.md)
+- [10 — Custom Wazuh detection engineering (SOC-007)](10-custom-wazuh-detection-engineering.md)
 - [Handoff and next steps](HANDOFF.md)
 - [Sanitized dashboard screenshot evidence](../../screenshots/linux-wazuh/README.md)
 

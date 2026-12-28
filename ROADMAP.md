@@ -1,6 +1,6 @@
 # Project-Lab Roadmap
 
-Last updated: **2026-12-27**
+Last updated: **2026-12-28**
 
 Status vocabulary: **Verified** (command/output observed), **Completed—reported** (user reports success, not yet independently verified), **In progress**, **Planned**.
 
@@ -120,7 +120,8 @@ See the [Linux homelab index](docs/linux-homelab/README.md) and [current handoff
 - [x] SOC-005 vulnerability investigation, dependency review, controlled remediation and inventory reassessment (six observed findings → zero).
 - [x] SOC-006 SCA baseline/reassessment and scoped Linux Audit integration, rule-specific finding and controlled rule recovery (verified; 40.789% → 43.137%).
 - [ ] Review remaining SCA controls for applicability; verify audit rule after planned reboot and investigate original-login attribution.
-- [ ] SOC-007 custom Wazuh detection rules; SOC-008 incident reporting.
+- [x] SOC-007 custom Wazuh detection engineering (8/8 controlled checks; 2/2 live findings; active custom detector; file baseline and health verified). See [SOC-007 custom detection engineering](docs/linux-homelab/10-custom-wazuh-detection-engineering.md).
+- [ ] SOC-008 patch-management follow-up and planned reboot; verify kernel audit rule, custom detector, agent and container persistence, then continue incident-reporting practice.
 - [ ] Learn Splunk SPL and Sentinel KQL using suitable training/sandbox environments
 - [ ] Document identity-related alerts, triage, false-positive tests and incident reports
 - [ ] Evaluate Sigma/YARA, vulnerability assessment, Wireshark/Zeek/Suricata, threat intelligence and forensics in sequence

@@ -1,7 +1,7 @@
 # 09 — Wazuh SIEM deployment and controlled SOC validation
 
 **Build period:** December 26–27, 2026  
-**Status:** Single-node Wazuh and native Linux agent operational; SOC-001–005 verified, including all three real-time FIM events and remediation of all six observed vulnerability findings. SOC-006 configuration assessment and scoped Linux Audit integration/recovery verified; broader hardening, reboot persistence validation, custom Wazuh detections, formal incident reporting and Wazuh recovery remain pending.
+**Status:** Single-node Wazuh and native Linux agent operational; SOC-001–005 verified, including all three real-time FIM events and remediation of all six observed vulnerability findings. SOC-006 configuration assessment and scoped Linux Audit integration/recovery verified; broader hardening, reboot persistence validation, formal incident reporting and Wazuh recovery remain pending. Custom detection work subsequently verified in [Lab 10 (SOC-007)](10-custom-wazuh-detection-engineering.md).
 
 ## Objective and scope
 
@@ -144,10 +144,10 @@ wazuh.agent.name: "<LAB_ENDPOINT>" and file.path: *soc-fim-test.txt
 - Only the native Linux endpoint is enrolled; no remote Windows or AD agents, LAN exposure, automatic incident containment or high-availability cluster has been implemented.
 - FIM is verified for a dedicated test directory; existing system path coverage was not exhaustively tested. Real-time monitoring does not by itself establish who-data attribution.
 - Agent health and host restart recovery do not replace Wazuh volume, configuration and credential recovery tests. Wazuh-specific backup/restore and retention remain pending.
-- SOC-005 inventory/remediation and SOC-006 assessment/controlled audit integration are verified at the observed checkpoint; broader SCA remediation, original-login audit attribution, boot and missing-mount validation, custom Wazuh detection validation, full incident reporting and independent monitoring remain pending.
+- SOC-005 inventory/remediation and SOC-006 assessment/controlled audit integration are verified at the observed checkpoint; broader SCA remediation, original-login audit attribution, boot and missing-mount validation, full incident reporting and independent monitoring remain pending. See [Lab 10](10-custom-wazuh-detection-engineering.md) for subsequent custom Wazuh detection validation.
 
 ## Next step
 
-Verify the next calendar backup and, at a planned restart, audit-rule persistence and corrected clock behavior. Continue SOC-007 custom Wazuh detection rules and SOC-008 incident reporting; review remaining SCA checks by risk and applicability. Complete Wazuh backup and recovery before expanding endpoint enrollment.
+Verify the next calendar backup and, at a planned restart, audit-rule persistence and corrected clock behavior. SOC-007 custom Wazuh detection rules were subsequently verified in [Lab 10](10-custom-wazuh-detection-engineering.md). Continue SOC-008 patch-management follow-up and planned reboot, then incident reporting; review remaining SCA checks by risk and applicability. Complete Wazuh backup and recovery before expanding endpoint enrollment.
 
 [Back to Linux homelab index](README.md)

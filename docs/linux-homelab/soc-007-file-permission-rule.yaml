@@ -1,0 +1,43 @@
+# SOC-007 Wazuh 5.0.0 authoring configuration reference.
+# Transcribed from the accepted lab configuration; not an exported rule object.
+# Use only in the isolated HomeLab test directory. Review in Draft/Test first.
+logsource:
+  product: homelab-detection
+level: medium
+status: experimental
+enabled: true
+metadata:
+  title: HomeLab - Monitored File Permission Change
+  author: Chris Giggleman
+  description: >-
+    Detects successful file permission changes within the
+    controlled HomeLab Linux Audit test directory.
+  references:
+    - https://attack.mitre.org/techniques/T1222/002/
+detection:
+  condition: selection
+  selection:
+    event.action: permission-changed
+    event.category|contains: file
+    event.kind: event
+    event.outcome: success
+    wazuh.integration.name: auditd
+    rule.name: homelab_audit_test
+    file.directory: /srv/homelab/security-lab/audit
+falsepositives:
+  - Authorized administrator permission changes
+  - Controlled HomeLab security exercises
+tags:
+  - attack.defense-impairment
+  - attack.t1222
+  - attack.t1222.002
+mitre:
+  tactic:
+    id: [TA0112]
+    name: [Defense Impairment]
+  technique:
+    id: [T1222]
+    name: [File and Directory Permissions Modification]
+  subtechnique:
+    id: [T1222.002]
+    name: [Linux and Mac Permissions]

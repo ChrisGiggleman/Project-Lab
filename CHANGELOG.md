@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 — SOC-007 custom Wazuh detection engineering verified
+- Created a Medium experimental Sigma-style custom rule in a user-managed integration; verified Draft-to-Test and Test-to-Custom promotion; eight controlled validation checks passed, including isolated negative cases and regression.
+- Deployed one active Custom detector with a one-minute schedule. Two authorized live permission changes produced two custom findings; verified restored mode, unchanged file content, connected agent and four healthy containers. Final inventory 32 detectors (24 active, 8 inactive), 31 Standard entries preserved in the inventory.
+- Published [Lab 10](docs/linux-homelab/10-custom-wazuh-detection-engineering.md), rule configuration reference and nine cropped dashboard captures. Document timestamp difference is not exact end-to-end latency. Post-update health verified; controlled reboot, audit/detector startup and further recovery tests pending.
+
 ## 2026-12-27 — Vulnerability remediation, SCA and Linux Audit validation
 - SOC-005: identified six yt-dlp findings (five High, one Medium); simulated alternatives, removed unused yt-dlp and Hypnotix, preserved Celluloid/libmpv2, and verified subsequent inventory had no vulnerabilities found.
 - SOC-006: recorded CIS benchmark baseline and reassessment (62 → 66 passed, 90 → 87 failed, 38 → 37 N/A, 40.789% → 43.137%). Individual changed checks not separately compared.
