@@ -1,7 +1,7 @@
 # Linux infrastructure and service monitoring lab
 
 **Build period:** December 22, 2026 – January 1, 2027  
-**Status:** Operational foundation, backup/recovery with unattended catch-up, Wazuh SIEM and SOC-001–005 verified; SOC-006 assessment and scoped Linux Audit telemetry/recovery verified; SOC-007 custom detection engineering and two live findings verified; SOC-008B patch management and controlled reboot accepted with exceptions; punctual backup and application recovery verified, detector-specific reboot regression and disaster recovery limitations remain open.
+**Status:** Operational foundation, backup/recovery with unattended catch-up, Wazuh SIEM and SOC-001–005 verified; SOC-006 assessment and scoped Linux Audit telemetry/recovery verified; SOC-007 custom detection engineering and two live findings verified; SOC-008B patch management and controlled reboot accepted with exceptions; punctual backup and application recovery verified, MNT-003 read-only storage health and firmware assessment accepted with exceptions; detector-specific reboot regression and disaster recovery limitations remain open.
 
 ## Objective
 
@@ -55,6 +55,7 @@ Native Linux agent → TLS-secured manager listener
 | SCA and Linux Audit | Verified, scoped | Score 40.789% → 43.137%; local audit events and Wazuh findings, mount-aware loader and controlled recovery verified; loaded rule and auditd status persisted after controlled reboot; deliberate post-boot audit event not tested |
 | SOC-007 custom detection | Verified, scoped | Eight controlled checks and two live findings; active scheduled Custom detector, original file baseline restored; detector-specific post-reboot regression pending |
 | SOC-008B patch management and recovery | Accepted with exceptions | 12/12 approved package versions, 5/5 critical services, 4/4 data mounts and containers, 7/7 operator-reported application tests; 2,029 scanned packages, zero vulnerable reported |
+| MNT-003 storage health and firmware assessment | Accepted with exceptions | 5/5 SMART passed, 24/24 retained prior self-test entries passed, 5/5 EXT4 clean, all five HDDs monitored, 13/13 final infrastructure criteria; firmware deferred |
 
 ## Build records
 
@@ -69,6 +70,7 @@ Native Linux agent → TLS-secured manager listener
 - [09 — Wazuh SIEM and controlled SOC validation](09-wazuh-siem-and-soc-validation.md)
 - [10 — Custom Wazuh detection engineering (SOC-007)](10-custom-wazuh-detection-engineering.md)
 - [11 — Enterprise Linux security patch management and infrastructure recovery (SOC-008B)](11-security-patch-management-and-recovery.md)
+- [12 — Linux storage health, SMART and firmware assessment (MNT-003)](12-storage-health-smart-and-firmware-assessment.md)
 - [Handoff and next steps](HANDOFF.md)
 - [Sanitized dashboard screenshot evidence](../../screenshots/linux-wazuh/README.md)
 

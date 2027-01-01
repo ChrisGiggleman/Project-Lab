@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-01 — MNT-003 storage health, SMART and firmware assessment accepted
+- Verified five Seagate SATA HDDs, all six expected filesystem mounts, storage utilization and swap; SMART 7.4 active/enabled, five devices actually registered. All five existing SMART assessments passed; zero reallocated, pending, offline uncorrectable, reported uncorrectable and CRC counts; 24/24 displayed historical self-tests passed. No new tests initiated.
+- Five EXT4 filesystems reported clean with zero kernel error/warning counters; no matching targeted storage-error messages in six retained boot records with chronology/retention limitations. Not a full media or filesystem integrity scan.
+- Confirmed model-level CC49 manufacturer bulletin for ST3500418AS at CC46; serial-specific lookup yielded no results (operator-reported). Firmware update deferred and nonzero command-timeout raw values, warmer workload drive and higher-hour backup disk recorded as monitoring/recovery priorities.
+- Final infrastructure validation 13/13 passed: unchanged boot/kernel, six active/enabled units including SMART, six mounts, four healthy containers, agent connected, storage dependencies preserved, 11 backup directories, next timer scheduled and zero failed units. Directory inventory is not a new integrity/restore test.
+- Published [Lab 12 — MNT-003](docs/linux-homelab/12-storage-health-smart-and-firmware-assessment.md), with approved risk disposition, limitations and proposed backlog. BCP-002 off-host copies recommended next, BCP-001 Wazuh recovery and BCP-003 Timeshift restoration pending. Documentation-only closeout; no infrastructure changes.
+
 ## 2027-01-01 — SOC-008B security patch management and infrastructure recovery accepted
 - Refreshed APT metadata, simulated the 12 reviewed package upgrades, recorded explicit install/restart and separate reboot authorization, and verified all 12 pinned versions after installation and reboot; no new packages or removals in the patch transaction. Separately initiated Clipman installation documented.
 - Verified five critical services, four data mounts, four healthy containers, clean package checks, zero failed system units, persistent scoped audit rule, agent connection and Rsyslog configuration. Wazuh reported 2,029 scanned packages and zero vulnerable packages; scan coverage is not proof of a vulnerability-free system.

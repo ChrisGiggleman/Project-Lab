@@ -1,3 +1,27 @@
+# Linux homelab checkpoint — 2027-01-01 (MNT-003)
+
+## Current status — storage health assessment accepted and closed with exceptions
+
+See [Lab 12 — MNT-003](12-storage-health-smart-and-firmware-assessment.md) for the complete evidence, accepted firmware deferral, risk findings, change-control record and limitations. SOC-008B and all previous lab checkpoints remain valid for their accepted scope.
+
+- Five Seagate SATA HDDs identified and monitored; 5/5 SMART overall status passed with zero reallocated, pending, offline uncorrectable, reported uncorrectable and CRC counts; all 24 displayed historical self-tests passed. No new tests initiated. This is point-in-time evidence, not a failure guarantee.
+- Five EXT4 filesystems reported clean with zero kernel error/warning counters; no matching targeted storage-error messages in retained logs since Dec 22 (six boot records, chronology/retention limitations). No full filesystem check or repair.
+- Media drive ST3500418AS firmware CC46; manufacturer bulletin lists CC49 but serial-specific lookup returned no results (operator-reported). Operator approved deferral, monitoring of historical timeout attributes on the two 500 GB disks and temperature trend for HomeLab (44°C at assessment).
+- Backup drive has 30,960 power-on hours; no current media failure indicators; off-host copies remain high priority. Recovery data is concentrated on one local backup drive.
+- Final MNT-003 infrastructure verification: unchanged boot/kernel; 6/6 filesystems, 6/6 active/enabled units including SMART, 4/4 healthy containers, connected agent, preserved mount dependencies, 11 application backup directories, next 03:00 timer scheduled, zero failed services; 13/13 criteria passed. Backup archive/snapshot integrity and restore limitations from Lab 11 are unchanged.
+- No infrastructure changes authorized or observed during MNT-003. Publication is documentation only; sanitized evidence excludes unique device and boot identifiers.
+
+## Resume — proposed next work (requires separate authorization)
+
+1. BCP-002: design independent off-host backup protection and verify integrity/actual recovery. BCP-001: application-consistent Wazuh backup and isolated manager/indexer/dashboard restore. BCP-003: separate safe Timeshift restoration exercise.
+2. MNT-003A/B/C: temperature/airflow trend, SMART alert delivery and attribute trends, separately review self-test schedule; firmware remains deferred unless exact compatibility, recovery prerequisites and new authorization are established.
+3. Preserve MNT-001/002/004 desktop/graphics/portal diagnostics and MNT-005 keyring/EDAC/peripheral warnings; no driver replacement or restart without approval.
+4. Complete SOC-007 detector-specific post-reboot inventory/controlled regression and original-login attribution, risk-based SCA review and incident reporting. Retain independent backup failure notification, missing-storage validation, KVM guest boot, secure access and parallel Windows IAM work.
+
+---
+
+The following SOC-008B handoff is retained verbatim for historical context.
+
 # Linux homelab checkpoint — 2027-01-01
 
 ## Current status — SOC-008B accepted and closed for approved maintenance scope
