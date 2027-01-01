@@ -1,4 +1,25 @@
-# Linux homelab checkpoint — 2026-12-28
+# Linux homelab checkpoint — 2027-01-01
+
+## Current status — SOC-008B accepted and closed for approved maintenance scope
+
+See [Lab 11 — SOC-008B](11-security-patch-management-and-recovery.md) for the full change-control, patch inventory, recovery validation, technical acceptance, exceptions and proposed maintenance backlog. The previous checkpoint is retained below for historical context.
+
+- Twelve approved security/updates packages installed and exact versions verified after one separately authorized controlled reboot. No new packages or removals in the patch transaction; separately installed Clipman documented. No remaining cached upgrades, clean package/dependency checks, no reboot-required marker.
+- Five critical services active and enabled; four required data mounts and four healthy Docker containers; dedicated Docker/containerd storage dependencies verified. Zero failed system units; boot journal exceptions remain.
+- Native Wazuh agent connected, auditd enabled and scoped audit rule loaded (zero lost/backlog), Rsyslog configuration valid. Manager reports 2,029 packages scanned, zero vulnerable, skipped or not evaluated; not a guarantee of no vulnerabilities. Seven manual dashboard/monitor tests passed as reported by operator.
+- Uptime Kuma listening 103 seconds after boot; Jan 1 03:00 backup completed in 14 seconds with graceful stop/start and retention. Eleven directories, protected initial backup retained; latest archive checksum and readability independently verified. Six Timeshift snapshots available. Latest archive restore, Wazuh-specific restore, Timeshift restore and off-host copies remain pending.
+
+## Resume — proposed next work (not authorized yet)
+
+1. MNT-003: read-only storage health and SMART/firmware advisory assessment; no firmware flash or disk changes.
+2. BCP-001: design and isolated restore-test Wazuh recovery; BCP-002: off-host backup protection. BCP-003: separately scoped Timeshift restore exercise.
+3. MNT-001/002/004: diagnose RustDesk/Nouveau and XDG portal errors; MNT-005: lower-priority keyring, EDAC and peripheral warnings. No driver replacement or restart without approval.
+4. Complete SOC-007 detector-specific post-reboot read-only inventory and separately authorized controlled regression; custom audit event generation and original-login attribution still pending. General event search passed, not proof of detector-specific regression. Retain remaining SCA review and incident reporting.
+5. Retain independent failure alerting, missing-storage validation, KVM guest boot, secure access design and the parallel Windows IAM milestones as separate work. No additional reboot, package installation, service restart or infrastructure modification authorized by documentation publication.
+
+---
+
+# Historical Linux homelab checkpoint — 2026-12-28
 
 ## Current status
 

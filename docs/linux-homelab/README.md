@@ -1,7 +1,7 @@
 # Linux infrastructure and service monitoring lab
 
-**Build period:** December 22–28, 2026  
-**Status:** Operational foundation, backup/recovery with unattended catch-up, Wazuh SIEM and SOC-001–005 verified; SOC-006 assessment and scoped Linux Audit telemetry/recovery verified; SOC-007 custom detection engineering and two live findings verified; punctual next backup and reboot validation pending.
+**Build period:** December 22, 2026 – January 1, 2027  
+**Status:** Operational foundation, backup/recovery with unattended catch-up, Wazuh SIEM and SOC-001–005 verified; SOC-006 assessment and scoped Linux Audit telemetry/recovery verified; SOC-007 custom detection engineering and two live findings verified; SOC-008B patch management and controlled reboot accepted with exceptions; punctual backup and application recovery verified, detector-specific reboot regression and disaster recovery limitations remain open.
 
 ## Objective
 
@@ -48,12 +48,13 @@ Native Linux agent → TLS-secured manager listener
 | Notification delivery | Verified | Discord test, DOWN and UP notifications observed |
 | Recovery | Verified | Monitor Up, HTTP 200, two minutes of monitored downtime, temporary container removed; monitor removal reported |
 | Application disaster recovery | Verified | Restored SQLite integrity, nine monitor records, isolated container healthy; production unaffected during recovery |
-| Backup automation and retention | Verified controlled and unattended catch-up | Six verified backups; original retained; catch-up after overnight suspend succeeded; punctual 03:00 execution pending |
+| Backup automation and retention | Verified controlled, unattended and punctual | Eleven backup directories; original protected; Jan 1 03:00 workflow completed in 14 seconds; archive integrity verified |
 | Unexpected restart recovery | Verified | Disk mounts, four healthy Docker containers, native agent connected |
 | Wazuh SOC validation | Verified | Single native Linux endpoint; privileged command, failed authentication, benign-alert triage and three FIM lifecycle findings |
 | Vulnerability management | Verified | Six detected yt-dlp findings reduced to zero observed after safe package removal and inventory reassessment |
-| SCA and Linux Audit | Verified, scoped | Score 40.789% → 43.137%; local audit events and Wazuh findings, mount-aware loader and controlled recovery verified; cold boot pending |
-| SOC-007 custom detection | Verified, scoped | Eight controlled checks and two live findings; active scheduled Custom detector, original file baseline restored; reboot persistence pending |
+| SCA and Linux Audit | Verified, scoped | Score 40.789% → 43.137%; local audit events and Wazuh findings, mount-aware loader and controlled recovery verified; loaded rule and auditd status persisted after controlled reboot; deliberate post-boot audit event not tested |
+| SOC-007 custom detection | Verified, scoped | Eight controlled checks and two live findings; active scheduled Custom detector, original file baseline restored; detector-specific post-reboot regression pending |
+| SOC-008B patch management and recovery | Accepted with exceptions | 12/12 approved package versions, 5/5 critical services, 4/4 data mounts and containers, 7/7 operator-reported application tests; 2,029 scanned packages, zero vulnerable reported |
 
 ## Build records
 
@@ -67,6 +68,7 @@ Native Linux agent → TLS-secured manager listener
 - [08 — Application backup, disaster recovery and retention](08-application-backup-and-recovery.md)
 - [09 — Wazuh SIEM and controlled SOC validation](09-wazuh-siem-and-soc-validation.md)
 - [10 — Custom Wazuh detection engineering (SOC-007)](10-custom-wazuh-detection-engineering.md)
+- [11 — Enterprise Linux security patch management and infrastructure recovery (SOC-008B)](11-security-patch-management-and-recovery.md)
 - [Handoff and next steps](HANDOFF.md)
 - [Sanitized dashboard screenshot evidence](../../screenshots/linux-wazuh/README.md)
 

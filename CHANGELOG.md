@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-01 — SOC-008B security patch management and infrastructure recovery accepted
+- Refreshed APT metadata, simulated the 12 reviewed package upgrades, recorded explicit install/restart and separate reboot authorization, and verified all 12 pinned versions after installation and reboot; no new packages or removals in the patch transaction. Separately initiated Clipman installation documented.
+- Verified five critical services, four data mounts, four healthy containers, clean package checks, zero failed system units, persistent scoped audit rule, agent connection and Rsyslog configuration. Wazuh reported 2,029 scanned packages and zero vulnerable packages; scan coverage is not proof of a vulnerability-free system.
+- Verified Uptime Kuma initial recovery and punctual Jan 1 03:00 backup (14 seconds), latest archive integrity and retention of 11 backup directories; six Timeshift snapshots listed. Seven manual dashboard and monitoring tests passed — operator-reported.
+- Published [Lab 11 — SOC-008B](docs/linux-homelab/11-security-patch-management-and-recovery.md): formal acceptance with documented exceptions, recovery limitations and proposed follow-up backlog. Detector-specific reboot regression, Wazuh/Timeshift restoration, off-host copies, latest archive restore and desktop/storage warnings remain open; no infrastructure changes in this documentation closeout.
+
 ## 2026-12-28 — SOC-007 custom Wazuh detection engineering verified
 - Created a Medium experimental Sigma-style custom rule in a user-managed integration; verified Draft-to-Test and Test-to-Custom promotion; eight controlled validation checks passed, including isolated negative cases and regression.
 - Deployed one active Custom detector with a one-minute schedule. Two authorized live permission changes produced two custom findings; verified restored mode, unchanged file content, connected agent and four healthy containers. Final inventory 32 detectors (24 active, 8 inactive), 31 Standard entries preserved in the inventory.

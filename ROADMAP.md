@@ -1,6 +1,6 @@
 # Project-Lab Roadmap
 
-Last updated: **2026-12-28**
+Last updated: **2027-01-01**
 
 Status vocabulary: **Verified** (command/output observed), **Completed—reported** (user reports success, not yet independently verified), **In progress**, **Planned**.
 
@@ -84,7 +84,7 @@ These are integrated learning tracks, not simultaneous deployments. Continue SC-
 - [ ] Explore Grafana metrics and dashboards
 - [x] Evaluate hardware and securely deploy Wazuh single-node; validate native endpoint and first SOC exercises
 
-### Native Linux infrastructure track (December 22–27)
+### Native Linux infrastructure track (December 22, 2026 – January 1, 2027)
 
 See the [Linux homelab index](docs/linux-homelab/README.md) and [current handoff](docs/linux-homelab/HANDOFF.md).
 
@@ -100,7 +100,8 @@ See the [Linux homelab index](docs/linux-homelab/README.md) and [current handoff
 - [x] Systemd backup service, daily timer setup, safe retention, lock contention and synthetic expiry tests (verified).
 - [x] Verify first unattended calendar catch-up backup after suspend; six verified backups and retention success; all three files passed checksum re-verification.
 - [x] Verify unexpected restart recovery; correct RTC to UTC; confirm XFCE inactivity sleep set to Never (current configuration).
-- [ ] Verify punctual 03:00 backup during an unsuspended night; add independent failure alerts and off-host copies; schedule recurring restore tests.
+- [x] Verify punctual 03:00 backup following controlled reboot; Jan 1 service success, archive integrity and retention verified (11 backup directories).
+- [ ] Add independent backup failure alerts and off-host copies; schedule recurring restore tests.
 - [ ] Implement VM backups and test recovery; design secure LAN management access.
 - [ ] Validate first KVM guest boot and workload storage safeguards.
 - [x] Deploy Wazuh 5.0.0 single-node with loopback-only dashboard and agent listener; native Linux agent connected and enabled. See [Lab 09](docs/linux-homelab/09-wazuh-siem-and-soc-validation.md).
@@ -119,9 +120,12 @@ See the [Linux homelab index](docs/linux-homelab/README.md) and [current handoff
 - [x] Deploy Wazuh and ingest native Linux telemetry; validate SOC-001 privileged command, SOC-002 benign high-severity alert triage, SOC-003 failed authentication and SOC-004 creation/modification/deletion.
 - [x] SOC-005 vulnerability investigation, dependency review, controlled remediation and inventory reassessment (six observed findings → zero).
 - [x] SOC-006 SCA baseline/reassessment and scoped Linux Audit integration, rule-specific finding and controlled rule recovery (verified; 40.789% → 43.137%).
-- [ ] Review remaining SCA controls for applicability; verify audit rule after planned reboot and investigate original-login attribution.
+- [x] Verify auditd and scoped audit rule persistence after controlled reboot (zero lost/backlog observed).
+- [ ] Review remaining SCA controls for applicability; investigate original-login attribution and separately validate new scoped audit event generation.
 - [x] SOC-007 custom Wazuh detection engineering (8/8 controlled checks; 2/2 live findings; active custom detector; file baseline and health verified). See [SOC-007 custom detection engineering](docs/linux-homelab/10-custom-wazuh-detection-engineering.md).
-- [ ] SOC-008 patch-management follow-up and planned reboot; verify kernel audit rule, custom detector, agent and container persistence, then continue incident-reporting practice.
+- [x] SOC-008B patch management and controlled reboot accepted with documented exceptions (12/12 reviewed updates; 5/5 critical services; 4/4 mounts and containers; 7/7 manual application tests completed—reported). See [Lab 11](docs/linux-homelab/11-security-patch-management-and-recovery.md).
+- [ ] Verify custom detector-specific post-reboot persistence and controlled regression; continue incident-reporting practice.
+- [ ] Follow up proposed maintenance/recovery backlog in Lab 11: MNT-003 storage health; BCP-001 Wazuh recovery; BCP-002 off-host backups; BCP-003 Timeshift restore; MNT-001/002/004/005 desktop and hardware investigations.
 - [ ] Learn Splunk SPL and Sentinel KQL using suitable training/sandbox environments
 - [ ] Document identity-related alerts, triage, false-positive tests and incident reports
 - [ ] Evaluate Sigma/YARA, vulnerability assessment, Wireshark/Zeek/Suricata, threat intelligence and forensics in sequence
